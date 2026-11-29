@@ -106,7 +106,6 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   display:flex;align-items:center;gap:6px;padding:6px 6px 6px 20px;border-radius:99px;background:var(--nav);
   -webkit-backdrop-filter:saturate(170%) blur(22px);backdrop-filter:saturate(170%) blur(22px);box-shadow:0 0 0 1px var(--line-2) inset,0 20px 50px -20px rgba(0,0,0,.8);
   transition:opacity .6s var(--out),transform .6s var(--out)}
-.intro-on .nav{opacity:0;transform:translate(-50%,-20px)}
 .wordmark{font-size:14px;font-weight:700;letter-spacing:.34em;margin-right:auto;cursor:pointer;white-space:nowrap}
 .nav .wordmark{padding-block:13px;margin-block:-13px}
 .nav-links{display:flex;gap:2px}
@@ -127,11 +126,6 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 
 /* ---------- hero: liquid gold pours into the promise ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#050506}
-#gold{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero-fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:0 24px 30vh;text-align:center;
-  font-family:"StrandGold",var(--display);font-style:italic;font-weight:900;font-size:clamp(60px,11vw,180px);line-height:.92;letter-spacing:-.02em;
-  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nogl .hero-fb{display:flex}
 .hero-low{position:absolute;left:0;right:0;bottom:0;padding:0 var(--gutter) calc(30px + env(safe-area-inset-bottom));text-align:center;
   background:linear-gradient(180deg,transparent,rgba(5,5,6,.75) 40%,#050506)}
 .hero-low>*{transition:opacity 1s var(--out),transform 1.2s var(--out)}
@@ -520,21 +514,127 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 @media(hover:hover){.foot a:hover{color:var(--gold)}}
 .foot .legal{margin-top:26px;max-width:72ch}
 
-/* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;--D:max(100vh,56.25vw)}
-#intro.vert{--D:max(100vw,56.25vh)}
-#intro video,#intro .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
-#im{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(calc(var(--D)*0.013));pointer-events:none;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif}
-#intro.vert #im{transform:none}
-#imw{font-weight:600;font-size:calc(var(--D)*0.121);line-height:1;letter-spacing:.06em;padding-left:.06em;
-  background:linear-gradient(100deg,#F2EADA 0%,#F2EADA 42%,#FFFEF8 50%,#F2EADA 58%,#F2EADA 100%);background-size:320% 100%;background-position:100% 0;
-  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;will-change:transform,opacity,filter}
-#intro.vert #imw{font-size:calc(var(--D)*0.071)}
-#ims{margin-top:calc(var(--D)*0.036);font-weight:500;font-size:calc(var(--D)*0.0225);letter-spacing:.62em;padding-left:.62em;color:#E4C891;opacity:0}
-#intro.vert #ims{font-size:max(10px,calc(var(--D)*0.0135));margin-top:calc(var(--D)*0.022)}
-#skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.34);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+/* ---------- hero: living portfolio + gold thread (isolated; delete this block and hero.js to remove) ---------- */
+.hero.hp{height:auto;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:clip;
+  background:radial-gradient(55% 60% at 72% 46%,rgba(150,108,50,.20),transparent 70%),radial-gradient(45% 50% at 18% 30%,rgba(120,86,40,.12),transparent 70%),#050506}
+.hp-in{width:100%;max-width:var(--w);margin:0 auto;padding:clamp(104px,14vh,140px) var(--gutter) clamp(36px,6vh,64px);display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+.hp-copy{text-align:center;position:relative;z-index:2}
+.hp-h{font-family:"StrandGold",var(--display);font-style:italic;font-weight:900;font-size:clamp(54px,14.5vw,84px);line-height:.94;letter-spacing:-.02em;
+  padding:.04em .08em .1em;margin:0 -.08em;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,250,236,.9) 50%,transparent 62%) 120% 0/260% 100% no-repeat,var(--gold-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:hp-sheen 2.2s .35s var(--ease) both}
+.hp-h span{display:inline-block}
+@keyframes hp-sheen{from{background-position:120% 0,0 0}to{background-position:-60% 0,0 0}}
+.hero.hp .hero-low{position:static;padding:0;background:none;text-align:inherit;margin-top:clamp(18px,3vh,30px)}
+.hero.hp .hero-tag{margin:0}
 
+/* the composition */
+.hp-art-wrap{position:relative;width:min(100%,560px);margin:0 auto}
+.hp-art{position:relative;aspect-ratio:640/580;width:100%;--d:1}
+.thr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.thr-path{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:hp-draw 2.4s .5s cubic-bezier(.65,0,.25,1) forwards}
+.thr-glow{stroke:#D4B072;stroke-opacity:.14;stroke-width:9}
+.thr-core{stroke:url(#thrG);stroke-width:2.2}
+.thr-hi{stroke:#FFF6DC;stroke-opacity:.55;stroke-width:.7;transform:translate(-.6px,-.8px)}
+@keyframes hp-draw{to{stroke-dashoffset:0}}
+.thr-spark{opacity:0;animation:hp-fade .8s 2.4s forwards}
+@keyframes hp-fade{to{opacity:1}}
+
+.pn{position:absolute;opacity:0;animation:hp-in 1.1s calc(.15s + var(--i)*.14s) var(--out) forwards}
+.pn-1{left:0;top:6%;width:52%;z-index:1}
+.pn-2{left:49%;top:0;width:49%;z-index:2}
+.pn-3{left:14%;top:37%;width:68%;z-index:4}
+@keyframes hp-in{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+.pf{animation:hp-float 7s ease-in-out infinite alternate}
+.pn-1 .pf{animation-duration:8.5s;animation-delay:-2s}
+.pn-2 .pf{animation-duration:7.5s;animation-delay:-5s}
+@keyframes hp-float{from{transform:translate3d(0,-6px,0)}to{transform:translate3d(0,7px,0)}}
+
+.card{display:block;position:relative;border-radius:12px;overflow:hidden;background:#0D0D0F;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(212,176,114,.06),0 30px 60px -24px rgba(0,0,0,.9),0 60px 120px -40px rgba(0,0,0,.7);
+  transform:perspective(1500px) rotateY(var(--ry)) rotateX(var(--rx)) rotateZ(var(--rz,0deg));transition:transform .8s var(--out),box-shadow .8s var(--out)}
+.pn-1 .card{--ry:20deg;--rx:7deg;--rz:-1deg}
+.pn-2 .card{--ry:-22deg;--rx:7deg;--rz:1deg}
+.pn-3 .card{--ry:-9deg;--rx:9deg;--rz:-.5deg}
+.bar{display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;background:#141416;border-bottom:1px solid rgba(255,255,255,.07)}
+.bar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.16)}
+.bar b{margin-left:8px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.06);font:500 9.5px/1.2 var(--mono);letter-spacing:.02em;color:rgba(245,241,232,.5)}
+.vp{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.vp img{position:absolute;left:0;top:0;width:100%;height:auto}
+.pan{animation:hp-pan 22s ease-in-out infinite alternate}
+.pn-2 .pan{animation-duration:26s;animation-delay:-9s}
+@keyframes hp-pan{0%,8%{transform:translate3d(0,0,0)}92%,100%{transform:translate3d(0,-40%,0)}}
+.vp-x img{opacity:0;animation:hp-x 15s infinite}
+.vp-x img:nth-child(1){opacity:1;animation-name:hp-x1}
+.vp-x img:nth-child(2){animation-delay:5s}
+.vp-x img:nth-child(3){animation-delay:10s}
+@keyframes hp-x{0%{opacity:0}6%,33%{opacity:1}39%,100%{opacity:0}}
+@keyframes hp-x1{0%,27%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,0) 45%,rgba(5,5,6,.6)),rgba(5,5,6,var(--dim,.2));transition:opacity .6s var(--out)}
+.pn-3 .sh{--dim:.06}
+.lab{position:absolute;left:12px;bottom:10px;right:12px;display:flex;align-items:baseline;gap:10px;opacity:0;translate:0 6px;transition:opacity .45s var(--out),translate .45s var(--out)}
+.lab b{font:600 13px/1.2 var(--sans);color:#fff}
+.lab i{font-style:normal;font-size:11px;color:var(--gold-hi);letter-spacing:.02em}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.card:focus-visible{transform:perspective(1500px) rotateY(0) rotateX(0) rotateZ(0) scale(1.045);
+    box-shadow:0 0 0 1px rgba(212,176,114,.35),0 40px 80px -24px rgba(0,0,0,.9),0 0 60px -10px rgba(212,176,114,.25)}
+  .pn:has(.card:hover){z-index:5}
+  .card:hover .sh,.card:focus-visible .sh{opacity:.35}
+  .card:hover .lab,.card:focus-visible .lab{opacity:1;translate:0 0}
+  .hp-art:has(.card:hover) .pn:not(:has(.card:hover)) .sh{--dim:.5}
+}
+@media(hover:none){.pn-3 .lab{opacity:.92;translate:0 0}}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* </> hand-coded */
+.hc{position:absolute;left:0;bottom:-6px;z-index:6}
+.hc-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(212,176,114,.35);
+  background:rgba(14,13,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);
+  transition:border-color .3s,background .3s}
+.hc-chip span{color:var(--gold);letter-spacing:0}
+.hc-chip:hover,.hc-chip[aria-expanded=true]{border-color:var(--gold);background:rgba(30,24,16,.85)}
+.hc-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:min(500px,calc(100vw - 2*var(--gutter)));border-radius:14px;overflow:hidden;
+  background:rgba(12,12,13,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px -20px rgba(0,0,0,.9);
+  opacity:0;visibility:hidden;translate:0 8px;transition:opacity .3s var(--out),translate .3s var(--out),visibility 0s .3s}
+.hc-pop.on{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s var(--out),translate .3s var(--out)}
+.hc-head{display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07);font:500 11px/1.2 var(--mono);color:var(--ink-3)}
+.hc-head span:first-child{color:var(--gold-hi)}
+.hc-pop pre{margin:0;padding:12px 14px;max-height:min(340px,52vh);overflow:auto;font:400 11.5px/1.6 var(--mono);color:#e8e2d4;white-space:pre}
+.hc-pop pre:empty::before,.hc-pop code:empty::before{content:"Loading…";color:var(--ink-3)}
+.hc-pop .k{color:#d4b072}.hc-pop .f{color:#f3ddae}.hc-pop .n{color:#e7a66b}.hc-pop .c{color:rgba(245,241,232,.38);font-style:italic}
+.hc-cap{padding:9px 14px 11px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:var(--ink-3)}
+.hc-cap a{color:var(--gold);white-space:nowrap}
+
+/* desktop: copy left, composition right */
+@media(min-width:1000px){
+  .hp-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+  .hp-copy{text-align:left}
+  .hp-h{font-size:clamp(62px,6.3vw,104px)}
+  .hp-h span{white-space:nowrap}
+  .hp-h span{display:block}
+  .hero.hp .hero-lede{margin-left:0}
+  .hero.hp .hero-actions,.hero.hp .hero-proof{justify-content:flex-start}
+  .hero.hp .hero-proof li:first-child{padding-left:0}
+  .hp-art-wrap{width:100%;max-width:660px;margin-right:0}
+  .hc{left:2%;bottom:0}
+}
+@media(max-width:999px){
+  .hp-in{padding-top:clamp(96px,13vh,120px)}
+  .hp-art-wrap{margin-top:6px}
+  .hc{left:50%;translate:-50% 0;bottom:-20px}
+  .hc-pop{left:50%;translate:-50% 8px}.hc-pop.on{translate:-50% 0}
+  .hp-art-wrap{margin-bottom:24px}
+  .hp-in{padding-bottom:8px}
+}
+@media(max-width:559px){.bar{height:16px;padding:0 7px;gap:3px}.bar i{width:4px;height:4px}.bar b{display:none}.card{border-radius:8px}.lab{left:8px;bottom:6px}.lab b{font-size:11px}}
+
+/* off screen: everything holds still */
+.hp-art.off *,.hp-art.off{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .hp-h,.pn,.pf,.pan,.vp-x img,.thr-path,.thr-spark{animation:none!important}
+  .pn{opacity:1}.thr-path{stroke-dashoffset:0}.thr-spark{display:none}
+  .vp-x img:not(:first-child){display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   #thread span{display:none}
@@ -542,103 +642,10 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
-<script>
-(function(){
-  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var CFG={
-    desk:{webm:'intro/strand_desk.webm',mp4:'intro/strand_desk.mp4',still:'intro/still_desk.jpg',
-          TX:2.28,MO:[3.40,3.78],OO:[3.62,4.10]},
-    vert:{webm:'intro/strand_vert.webm',mp4:'intro/strand_vert.mp4',still:'intro/still_vert.jpg',
-          TX:1.78,MO:[3.25,3.62],OO:[3.50,4.02]}
-  };
-  var running=false;
-  var cl=function(v,a,b){return v<a?a:(v>b?b:v)}, sg=function(t,a,b){return cl((t-a)/(b-a),0,1)};
-  var eo3=function(p){return 1-Math.pow(1-p,3)};
-
-  function run(){
-    if(running) return; running=true;
-    var root0=document.documentElement, revealed=false; root0.classList.add('intro-on');
-    function reveal(){ if(revealed) return; revealed=true; root0.classList.remove('intro-on'); try{ dispatchEvent(new Event('strand:reveal')); }catch(e){} }
-    try{ dispatchEvent(new Event('strand:intro')); }catch(e){}
-    var vert=innerHeight>innerWidth, c=vert?CFG.vert:CFG.desk;
-    var ov=document.createElement('div'); ov.id='intro'; if(vert) ov.className='vert';
-    ov.innerHTML=(RM?'<img class="still" alt="" src="'+c.still+'">':
-      '<video muted playsinline preload="auto" disableremoteplayback>'+
-      '<source src="'+c.webm+'" type="video/webm"><source src="'+c.mp4+'" type="video/mp4"></video>')+
-      '<div id="im"><div id="imw">STRAND</div><div id="ims">ENTERPRISES</div></div><div id="skip">'+(window.matchMedia&&matchMedia('(pointer:coarse)').matches?'TAP':'CLICK')+' TO SKIP</div>';
-    document.body.appendChild(ov);
-    var root=document.documentElement, prev=root.style.overflow; root.style.overflow='hidden';
-    var w=ov.querySelector('#imw'), s=ov.querySelector('#ims'), sk=ov.querySelector('#skip');
-    var v=ov.querySelector('video'), raf=0, done=false, fading=false;
-
-    function cleanup(){ if(done) return; done=true; reveal(); cancelAnimationFrame(raf);
-      if(v){ try{v.pause();}catch(e){} } if(ov.parentNode) ov.parentNode.removeChild(ov);
-      root.style.overflow=prev; running=false; }
-    function bail(ms){ if(fading||done) return; fading=true; reveal();
-      ov.style.transition='opacity '+(ms||260)+'ms cubic-bezier(.4,0,.6,1)'; ov.style.opacity='0';
-      setTimeout(cleanup,(ms||260)+40); }
-
-    function mark(t){
-      var a=eo3(sg(t,c.TX-0.04,c.TX+0.24)), out=1-sg(t,c.MO[0],c.MO[1]);
-      var sc=1+0.14*Math.pow(1-sg(t,c.TX,c.TX+0.36),3);
-      var D=vert?Math.max(innerWidth,innerHeight*0.5625):Math.max(innerHeight,innerWidth*0.5625);
-      var hk=(0.62*(1-sg(t,c.TX+0.30,c.TX+0.80))+0.18).toFixed(2);
-      var cp=1-sg(t,c.TX,c.TX+0.22), dx=(11*cp*cp*(D/1080)).toFixed(2);
-      var f='drop-shadow(0 0 '+(D*0.028).toFixed(1)+'px rgba(10,6,2,'+hk+'))';
-      if(cp>0.01) f+=' drop-shadow('+(-dx)+'px 0 0 rgba(255,60,40,'+(0.55*cp).toFixed(2)+')) drop-shadow('+dx+'px 0 0 rgba(40,200,255,'+(0.55*cp).toFixed(2)+'))';
-      w.style.filter=f;
-      w.style.opacity=(a*out).toFixed(3);
-      w.style.transform='scale('+sc.toFixed(4)+')';
-      w.style.letterSpacing=(0.06+0.12*(1-a)).toFixed(4)+'em';
-      w.style.backgroundPosition=(100-100*sg(t,c.TX+0.40,c.TX+1.15)).toFixed(2)+'% 0';
-      var b=eo3(sg(t,c.TX+0.55,c.TX+1.15));
-      s.style.opacity=(b*out).toFixed(3);
-      s.style.letterSpacing=(0.62+0.28*(1-b)).toFixed(3)+'em';
-      sk.style.opacity=(t>0.5&&t<c.TX)?1:0;
-    }
-
-    if(RM){
-      /* reduced motion: a still of the ring and the name, no movement */
-      var t0=performance.now();
-      (function rm(now){ var t=(now-t0)/1000;
-        var a=sg(t,0,0.45)*(1-sg(t,1.35,1.75));
-        w.style.opacity=a.toFixed(3); s.style.opacity=a.toFixed(3);
-        w.style.backgroundPosition='0% 0';
-        ov.style.opacity=(1-sg(t,1.55,1.95)).toFixed(3); if(t>=1.6) reveal();
-        if(t>=1.95){ cleanup(); return; } raf=requestAnimationFrame(rm); })(t0);
-    } else {
-      var started=false;
-      var guard=setTimeout(function(){ if(!started) bail(220); },2200);
-      v.addEventListener('playing',function(){
-        if(started) return; started=true; clearTimeout(guard);
-        (function loop(){ if(done) return;
-          var t=v.currentTime; mark(t);
-          /* exit: fly through the ring into the gold dust behind it */
-          v.style.transform='scale('+(1+0.34*Math.pow(sg(t,c.OO[0]-0.28,c.OO[1]),2)).toFixed(4)+')';
-          if(t>=c.OO[0]+0.1) reveal();
-          if(!fading) ov.style.opacity=(1-sg(t,c.OO[0],c.OO[1])).toFixed(3);
-          if(t>=c.OO[1]||v.ended){ cleanup(); return; }
-          raf=requestAnimationFrame(loop); })();
-      });
-      v.addEventListener('error',function(){ bail(220); },true);
-      var p=v.play(); if(p&&p.catch) p.catch(function(){ bail(220); });
-    }
-    ov.addEventListener('click',function(){ bail(320); });
-    addEventListener('keydown',function(){ bail(320); },{once:true});
-  }
-
-  run();
-  document.addEventListener('DOMContentLoaded',function(){
-    var wm=document.querySelector('.nav .wordmark');
-    if(wm) wm.addEventListener('click',function(e){ e.preventDefault(); scrollTo(0,0); run(); });
-  });
-  window.__strand=run;
-})();
-</script>
 <div id="thread"><span></span></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="wordmark" aria-label="Strand Enterprises, replay the intro">STRAND</a>
+  <a href="#top" class="wordmark" aria-label="Strand Enterprises, back to top">STRAND</a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#code" class="wide">Code</a>
@@ -651,11 +658,11 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 
 <main id="top">
 
-  <!-- 1. HERO: a gold strand melts and pours itself into the promise -->
-  <section class="hero" id="hero">
-    <canvas id="gold" aria-hidden="true"></canvas>
-    <h1 class="sr">Built to be found.</h1>
-    <div class="hero-fb" aria-hidden="true">Built to be found.</div>
+  <!-- 1. HERO: the promise on the left, three real builds and a gold thread on the right -->
+  <section class="hero hp done" id="hero">
+    <div class="hp-in">
+    <div class="hp-copy">
+    <h1 class="hp-h"><span>Built to be</span> <span>found.</span></h1>
     <div class="hero-low">
       <p class="hero-tag"><i></i>Fully custom code<span class="city">&nbsp;&middot; Salt Lake City</span></p>
       <p class="hero-lede">Websites for local businesses, written from a blank file and live in about a week. See yours free before you pay.</p>
@@ -668,6 +675,58 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
         <li><b>About a week</b><span>message to live</span></li>
         <li><b class="nums">$399&ndash;999</b><span>3 set packages</span></li>
       </ul>
+    </div>
+    </div>
+    <div class="hp-art-wrap">
+    <div class="hp-art" id="art" role="group" aria-label="Three recent concept builds">
+      <svg class="thr" viewBox="0 0 640 580" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="thrG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="580">
+            <stop offset="0" stop-color="#8E6A35"/><stop offset=".22" stop-color="#F3DDAE"/><stop offset=".42" stop-color="#B98E4F"/>
+            <stop offset=".6" stop-color="#FFF4D6"/><stop offset=".8" stop-color="#C9A05C"/><stop offset="1" stop-color="#7A5A2C"/>
+          </linearGradient>
+          <radialGradient id="thrS"><stop offset="0" stop-color="#FFF8E6"/><stop offset=".35" stop-color="#F3DDAE" stop-opacity=".9"/><stop offset="1" stop-color="#D4B072" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="thr-path thr-glow" pathLength="1" d="M-40,470 C-8.3,441.7 84.7,345.7 150,300 C215.3,254.3 284.3,228.7 352,196 C419.7,163.3 512.7,83.7 556,104 C599.3,124.3 633.0,248.7 612,318 C591.0,387.3 415.3,479.7 430,520 C444.7,560.3 655.0,553.3 700,560"/>
+        <path class="thr-path thr-core" id="thrPath" pathLength="1" d="M-40,470 C-8.3,441.7 84.7,345.7 150,300 C215.3,254.3 284.3,228.7 352,196 C419.7,163.3 512.7,83.7 556,104 C599.3,124.3 633.0,248.7 612,318 C591.0,387.3 415.3,479.7 430,520 C444.7,560.3 655.0,553.3 700,560"/>
+        <path class="thr-path thr-hi" pathLength="1" d="M-40,470 C-8.3,441.7 84.7,345.7 150,300 C215.3,254.3 284.3,228.7 352,196 C419.7,163.3 512.7,83.7 556,104 C599.3,124.3 633.0,248.7 612,318 C591.0,387.3 415.3,479.7 430,520 C444.7,560.3 655.0,553.3 700,560"/>
+        <g class="thr-spark"><circle r="14" fill="url(#thrS)" opacity=".55"/><circle r="2.6" fill="#FFF8E6"/>
+          <animateMotion dur="9s" begin="2.2s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#thrPath"/></animateMotion></g>
+      </svg>
+      <div class="pn pn-1" style="--i:0">
+        <div class="pf"><a class="card" href="portfolio-sites/restaurant.html" target="_blank" rel="noopener" aria-label="Open Tavola, a concept restaurant site, in a new tab">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>tavola</b></span>
+          <span class="vp"><img class="pan" src="img/hero/tavola-480.webp" srcset="img/hero/tavola-480.webp 480w, img/hero/tavola-800.webp 800w" sizes="(min-width:1000px) 330px, 52vw" width="800" height="1280" alt="" decoding="async" fetchpriority="low">
+            <span class="sh"></span><span class="lab"><b>Tavola</b><i>Restaurant &middot; concept &#8599;</i></span></span>
+        </a></div>
+      </div>
+      <div class="pn pn-2" style="--i:1">
+        <div class="pf"><a class="card" href="portfolio-sites/brightandearly.html" target="_blank" rel="noopener" aria-label="Open Bright and Early, a concept house cleaning site, in a new tab">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>bright &amp; early</b></span>
+          <span class="vp"><img class="pan" src="img/hero/bright-480.webp" srcset="img/hero/bright-480.webp 480w, img/hero/bright-800.webp 800w" sizes="(min-width:1000px) 310px, 48vw" width="800" height="1280" alt="" decoding="async" fetchpriority="low">
+            <span class="sh"></span><span class="lab"><b>Bright &amp; Early</b><i>House cleaning &middot; concept &#8599;</i></span></span>
+        </a></div>
+      </div>
+      <div class="pn pn-3" style="--i:2">
+        <div class="pf"><a class="card" href="portfolio-sites/ECLIPSEindex.html" target="_blank" rel="noopener" aria-label="Open Nebula, a concept online store, in a new tab">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>nebula</b></span>
+          <span class="vp vp-x">
+            <img src="img/hero/nebula-a-640.webp" srcset="img/hero/nebula-a-640.webp 640w, img/hero/nebula-a-1040.webp 1040w" sizes="(min-width:1000px) 430px, 66vw" width="1040" height="650" alt="" decoding="async">
+            <img src="img/hero/nebula-b-640.webp" srcset="img/hero/nebula-b-640.webp 640w, img/hero/nebula-b-1040.webp 1040w" sizes="(min-width:1000px) 430px, 66vw" width="1040" height="650" alt="" decoding="async" fetchpriority="low">
+            <img src="img/hero/nebula-c-640.webp" srcset="img/hero/nebula-c-640.webp 640w, img/hero/nebula-c-1040.webp 1040w" sizes="(min-width:1000px) 430px, 66vw" width="1040" height="650" alt="" decoding="async" fetchpriority="low">
+            <span class="sh"></span><span class="lab"><b>Nebula</b><i>Online store &middot; concept &#8599;</i></span></span>
+        </a></div>
+      </div>
+      <div class="hc">
+        <button class="hc-chip" id="codeChip" type="button" aria-expanded="false" aria-controls="codePop"><span aria-hidden="true">&lt;/&gt;</span> Hand-coded</button>
+        <div class="hc-pop" id="codePop" role="region" aria-label="Real code from this page">
+          <p class="hc-head"><span>hero.js</span><span>the thread above</span></p>
+          <pre><code></code></pre>
+          <p class="hc-cap">Real code from this page. It bends the gold thread toward your cursor. <a href="#code">More code &darr;</a></p>
+        </div>
+      </div>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -980,332 +1039,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
-<script id="goldFs" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-uniform vec2 uRes;
-uniform float uTime, uT, uObj, uCamZ;
-uniform vec2 uMouse;
-uniform vec3 uRip;
-uniform vec2 uTxt;          // world size of the text texture
-uniform vec4 uLn[3];        // each line's ink box: cx, cy, half-w, half-h
-uniform int uNL;
-uniform sampler2D uSdf;
-uniform int uSteps;
-uniform float uShift;
-out vec4 fragColor;
-#define PI 3.14159265
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
-float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
-  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fbm(vec3 p){return .55*noise(p)+.3*noise(p*2.07+3.1)+.15*noise(p*4.13+7.7);}
-float waves(vec3 p,float tm){
-  return sin(p.x*2.1+tm*1.1)*sin(p.y*2.6-tm*.9)*sin(p.z*2.3+tm*.7)
-    +.5*sin(p.x*4.3-tm*1.7+p.y*1.3)*sin(p.y*3.9+tm*1.3)*sin(p.z*4.7-tm)
-    +.25*sin(p.x*8.1+tm*2.3)*sin(p.y*7.3-tm*1.9+p.x*.7);
-}
-float sdRBox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
-float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-
-/* the strand: a trefoil knot, lying in the picture plane */
-float sdKnot(vec3 p){
-  p=p.xzy;
-  float R=.80,r=.36,tube=.165;
-  float a=atan(p.z,p.x);
-  vec2 q=vec2(length(p.xz)-R,p.y);
-  float d=1e9;
-  for(int k=0;k<2;k++){
-    float ph=(a+2.*PI*float(k))*.5, an=3.*ph;
-    d=min(d,length(q-r*vec2(cos(an),sin(an)))-tube);
-  }
-  return d*.82;
-}
-/* the liquid: six molten drops that melt together, then pool along each line of the words */
-float sdBlob(vec3 p,float spread){
-  float d=1e9;
-  for(int i=0;i<6;i++){
-    float fi=float(i);
-    vec3 c=uObj*vec3(sin(uTime*.62+fi*1.7)*.42,cos(uTime*.55+fi*2.3)*.30,sin(uTime*.47+fi*.9)*.22);
-    int li=uNL>1?i-(i/uNL)*uNL:0;
-    float slot=float(i/uNL), per=float((6+uNL-1)/uNL);
-    vec4 L=uLn[li];
-    vec3 tgt=vec3(L.x+L.z*.78*(per>1.?(slot/(per-1.))*2.-1.:0.),L.y,0.);
-    c=mix(c,tgt,spread);
-    float rr=mix((.40+.05*sin(uTime*1.3+fi*2.))*uObj,L.w*.62,spread);
-    d=smin(d,length(p-c)-rr,mix(.46*uObj,.55,spread));
-  }
-  return d;
-}
-float sdBars(vec3 p){
-  float d=1e9;
-  for(int i=0;i<3;i++){ if(i>=uNL) break; vec4 L=uLn[i];
-    d=smin(d,sdRBox(p-vec3(L.x,L.y,0.),vec3(L.z*.96,L.w*.55,.12),.12),.2); }
-  return d;
-}
-vec4 cubicW(float v){vec4 n=vec4(1.,2.,3.,4.)-v;vec4 s=n*n*n;float x=s.x,y=s.y-4.*s.x,z=s.z-4.*s.y+6.*s.x;return vec4(x,y,z,6.-x-y-z)*(1./6.);}
-vec2 texCubic(vec2 uv){
-  vec2 ts=vec2(textureSize(uSdf,0)),its=1./ts;
-  uv=uv*ts-.5; vec2 f=fract(uv); uv-=f;
-  vec4 xc=cubicW(f.x),yc=cubicW(f.y);
-  vec4 c=uv.xxyy+vec2(-.5,1.5).xyxy;
-  vec4 s=vec4(xc.xz+xc.yw,yc.xz+yc.yw);
-  vec4 o=(c+vec4(xc.yw,yc.yw)/s)*its.xxyy;
-  vec2 s0=texture(uSdf,o.xz).rg,s1=texture(uSdf,o.yz).rg,s2=texture(uSdf,o.xw).rg,s3=texture(uSdf,o.yw).rg;
-  float sx=s.x/(s.x+s.y),sy=s.z/(s.z+s.w);
-  return mix(mix(s3,s2,sx),mix(s1,s0,sx),sy);
-}
-/* the words: a 2D distance field, extruded and puffed into molten gold */
-float sdText(vec3 p){
-  vec2 uv=vec2(p.x/uTxt.x+.5,.5-p.y/uTxt.y);
-  vec2 cu=clamp(uv,0.,1.);
-  vec2 f2=texCubic(cu)+length((uv-cu)*uTxt);
-  float d2=f2.x;
-  float dep=.05+.09*smoothstep(0.,.08,-f2.y);
-  vec2 w=vec2(d2+.048,abs(p.z)-dep);
-  return (min(max(w.x,w.y),0.)+length(max(w,0.))-.048)*.85;
-}
-float map(vec3 p){
-  float t=uT;
-  float s1=smoothstep(.10,.40,t);
-  float s2=smoothstep(.34,.62,t);
-  float s3=smoothstep(.56,.88,t);
-  float spin=1.-s2;
-  vec3 q=p;
-  q.xz*=rot(uMouse.x*.45*(1.-.65*s3)+spin*uTime*.32);
-  q.yz*=rot(-uMouse.y*.30*(1.-.65*s3)+spin*.38*sin(uTime*.27));
-  float d=1e3;
-  float db=sdBlob(q,s2);
-  if(s1<1.) d=mix(sdKnot(q/uObj)*uObj,db,s1); else d=db;
-  if(s2>0.) d=mix(d,smin(db,sdBars(q),.25),s2);
-  if(s3>0.){
-    vec3 qt=p; qt.xz*=rot(uMouse.x*.16); qt.yz*=rot(-uMouse.y*.11);
-    d=mix(d,sdText(qt),s3);
-  }
-  float amp=.032+.075*sin(PI*s1)*(1.-s2)+.045*sin(PI*s2)+.03*sin(PI*s3);
-  amp=mix(amp,.006,smoothstep(.88,1.,t));
-  d+=amp*waves(p,uTime);
-  float rd=length(p.xy-uRip.xy);
-  d-=uRip.z*.03*exp(-rd*rd*2.4)*sin(rd*17.-uTime*7.);
-  return d;
-}
-vec3 nrm(vec3 p){
-  const vec2 k=vec2(1,-1); float e=.006;
-  return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e));
-}
-/* a dark photo studio for the gold to reflect */
-vec3 env(vec3 r){
-  r.xz*=rot(.22*sin(uTime*.35));
-  vec3 c=vec3(.010,.008,.006);
-  c+=vec3(.11,.075,.04)*smoothstep(-.3,1.,r.y);
-  vec3 l1=normalize(vec3(-.62,.58,.52)); c+=vec3(3.4,2.9,2.2)*pow(max(dot(r,l1),0.),22.);
-  vec3 l2=normalize(vec3(.88,.12,-.15)); c+=vec3(2.4,1.7,1.0)*pow(max(dot(r,l2),0.),9.);
-  c+=vec3(2.,1.75,1.4)*smoothstep(.07,0.,abs(r.y-.63))*smoothstep(.95,.25,abs(r.x));
-  c+=vec3(1.1,.9,.7)*smoothstep(.05,0.,abs(r.x+.78))*smoothstep(.7,.1,abs(r.y-.1));
-  c+=vec3(.28,.16,.06)*smoothstep(0.,-.85,r.y);
-  c+=vec3(.42,.34,.25)*pow(max(r.z,0.),4.)*smoothstep(-.6,.4,r.y);
-  return c;
-}
-vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-void main(){
-  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y; uv.y-=uShift;
-  vec3 ro=vec3(0,0,uCamZ);
-  vec3 rd=normalize(vec3(uv*.36,-1.));
-  float vig=1.-.55*dot(uv*.55,uv*.55);
-  vec3 col=vec3(.008,.0075,.007)*vig+vec3(.036,.023,.010)*exp(-dot(uv,uv)*1.5)*(.7+.3*uT);
-  /* only march where the gold can be */
-  vec3 bx=vec3(max(1.45*uObj,uTxt.x*.5+.25),max(1.45*uObj,uTxt.y*.5+.25),1.25*uObj+.2);
-  vec3 m=1./rd, n0=m*ro, kk=abs(m)*bx;
-  vec3 t1=-n0-kk, t2=-n0+kk;
-  float tN=max(max(t1.x,t1.y),t1.z), tF=min(min(t2.x,t2.y),t2.z);
-  if(tN<tF&&tF>0.){
-    float t=max(tN,0.); bool hit=false;
-    for(int i=0;i<160;i++){
-      if(i>=uSteps) break;
-      float d=map(ro+rd*t);
-      if(d<.0004*t){hit=true;break;}
-      t+=d*.62;
-      if(t>tF) break;
-    }
-    if(hit){
-      for(int j=0;j<4;j++) t+=map(ro+rd*t)*.8;
-      vec3 p=ro+rd*t, n=nrm(p), r=reflect(rd,n);
-      vec3 F0=vec3(1.,.74,.34);
-      float ct=clamp(dot(n,-rd),0.,1.);
-      vec3 F=F0+(1.-F0)*pow(1.-ct,5.);
-      vec3 ml=normalize(vec3(uMouse.x*1.6,uMouse.y*1.3+.35,1.));
-      float sp=pow(max(dot(r,ml),0.),70.);
-      float ao=clamp(map(p+n*.09)/.09,0.,1.)*.45+.55;
-      col=(env(r)*F+F0*sp*2.2+F0*.03*(.5+.5*n.y))*ao;
-    }
-  }
-  col=aces(col*1.08);
-  col=pow(col,vec3(1./2.2));
-  col+=(hash(vec3(gl_FragCoord.xy,uTime))-.5)/255.;
-  fragColor=vec4(col,1.);
-}
-</script>
-<script id="goldVs" type="x-shader/x-vertex">#version 300 es
-in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}
-</script>
-<script>
-/* ===== the hero: a gold strand melts and pours itself into "Built to be found." ===== */
-(function(){
-  'use strict';
-  var root=document.documentElement, hero=document.getElementById('hero'), cv=document.getElementById('gold');
-  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var Q=new URLSearchParams(location.search);
-  function finish(){ hero.classList.add('done'); }
-  var gl=cv&&cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
-  if(!gl){ root.classList.add('nogl'); finish(); return; }
-  var CFG={wide:['Built to be','found.'],tall:['Built','to be','found.'],font:'900 italic {S}px "StrandGold"',camZ:4.6,lines:null};
-  function sh(t,s){ var o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
-  var pr=gl.createProgram();
-  try{ gl.attachShader(pr,sh(gl.VERTEX_SHADER,document.getElementById('goldVs').textContent.trim()));
-       gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,document.getElementById('goldFs').textContent.trim()));
-       gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); }
-  catch(e){ console.error(e); root.classList.add('nogl'); finish(); return; }
-  gl.useProgram(pr);
-  var vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var la=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
-  var U={}; ['uRes','uTime','uT','uObj','uCamZ','uMouse','uRip','uTxt','uSdf','uSteps','uLn','uNL','uShift'].forEach(function(n){ U[n]=gl.getUniformLocation(pr,n); });
-
-  /* the words, as a distance field */
-  var INF=1e20;
-  function edt1(f,n,v,z,d){ var k=0; v[0]=0; z[0]=-INF; z[1]=INF;
-    for(var q=1;q<n;q++){ var s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); while(s<=z[k]){ k--; s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); } k++; v[k]=q; z[k]=s; z[k+1]=INF; }
-    k=0; for(q=0;q<n;q++){ while(z[k+1]<q) k++; d[q]=(q-v[k])*(q-v[k])+f[v[k]]; } }
-  function edt(g,w,h){ var n=Math.max(w,h), f=new Float64Array(n), d=new Float64Array(n), v=new Int32Array(n), z=new Float64Array(n+1), x, y;
-    for(x=0;x<w;x++){ for(y=0;y<h;y++) f[y]=g[y*w+x]; edt1(f,h,v,z,d); for(y=0;y<h;y++) g[y*w+x]=d[y]; }
-    for(y=0;y<h;y++){ for(x=0;x<w;x++) f[x]=g[y*w+x]; edt1(f,w,v,z,d); for(x=0;x<w;x++) g[y*w+x]=d[x]; } }
-  function blur(src,W,H,passes,wide){ var a=src, x, y, i;
-    for(var p=0;p<passes;p++){ var t=new Float32Array(a.length);
-      for(y=0;y<H;y++) for(x=0;x<W;x++){ i=y*W+x; t[i]=wide?((x>1?a[i-2]:a[i])+(x>0?a[i-1]:a[i])*2+a[i]*3+(x<W-1?a[i+1]:a[i])*2+(x<W-2?a[i+2]:a[i]))/9:((x>0?a[i-1]:a[i])+a[i]*2+(x<W-1?a[i+1]:a[i]))/4; }
-      for(y=0;y<H;y++) for(x=0;x<W;x++){ i=y*W+x; a[i]=wide?((y>1?t[i-2*W]:t[i])+(y>0?t[i-W]:t[i])*2+t[i]*3+(y<H-1?t[i+W]:t[i])*2+(y<H-2?t[i+2*W]:t[i]))/9:((y>0?t[i-W]:t[i])+t[i]*2+(y<H-1?t[i+W]:t[i]))/4; } }
-    return a; }
-  function sdf(img,W,H,nb,wb){ var N=W*H, go=new Float64Array(N), gi=new Float64Array(N), raw=new Float32Array(N), i;
-    for(i=0;i<N;i++){ var al=img[i*4+3]/255; if(al>=1){go[i]=0;gi[i]=INF;} else if(al<=0){go[i]=INF;gi[i]=0;} else {var o=Math.max(0,.5-al),n2=Math.max(0,al-.5); go[i]=o*o; gi[i]=n2*n2;} }
-    edt(go,W,H); edt(gi,W,H);
-    for(i=0;i<N;i++) raw[i]=Math.sqrt(go[i])-Math.sqrt(gi[i]);
-    raw=blur(raw,W,H,nb,false); return [raw,blur(new Float32Array(raw),W,H,wb,true)]; }
-  /* the heavy distance-field math runs in a worker, so the intro never stutters while the words are prepared */
-  var wk=null, job=0;
-  try{ wk=new Worker(URL.createObjectURL(new Blob([['var INF=1e20;',edt1,edt,blur,sdf,
-    'onmessage=function(e){var d=e.data,r=sdf(d.img,d.W,d.H,d.nb,d.wb);postMessage({id:d.id,px:r[0],soft:r[1]},[r[0].buffer,r[1].buffer]);};'].map(String).join('\n')],{type:'text/javascript'}))); }catch(e){ wk=null; }
-  var TX={ready:false};
-  function buildText(lines,done){
-    /* phones get a smaller field (fewer passes to match), which is still twice the pixels they draw */
-    var tall=lines.length>2, W=tall?1000:1400, pad=Math.round(70*W/1400), nb=tall?3:5, wb=tall?7:14;
-    var c=document.createElement('canvas'), x=c.getContext('2d',{willReadFrequently:true}), S=200;
-    x.font=CFG.font.replace('{S}',S); var mw=0; lines.forEach(function(l){ mw=Math.max(mw,x.measureText(l).width); });
-    S=Math.floor(S*(W-2*pad)/mw); var font=CFG.font.replace('{S}',S);
-    var lh=S*.98, H=Math.ceil(lh*lines.length+pad*2+S*.12);
-    c.width=W; c.height=H; x.font=font; x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='alphabetic';
-    var m=x.measureText('Hg'), asc=m.actualBoundingBoxAscent||S*.75, desc=m.actualBoundingBoxDescent||S*.2;
-    var y0=(H-(lh*(lines.length-1)+asc+desc))/2+asc;
-    lines.forEach(function(l,i){ x.fillText(l,W/2,y0+i*lh); });
-    var img=x.getImageData(0,0,W,H).data;
-    var bb=lines.map(function(l,li){ var base=y0+li*lh, ya=Math.max(0,Math.floor(base-asc*1.15)), yb=Math.min(H-1,Math.ceil(base+desc*1.1)), x0=W,x1=0,yt=H,yb2=0;
-      for(var yy=ya;yy<=yb;yy++) for(var xx=0;xx<W;xx+=2){ if(img[(yy*W+xx)*4+3]>127){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<yt)yt=yy; if(yy>yb2)yb2=yy; } }
-      return [x0,x1,yt,yb2]; });
-    var id=++job;
-    function fin(px,soft){ if(id===job) done({px:px,soft:soft,w:W,h:H,lines:bb}); }
-    function local(){ var r=sdf(img.byteLength?img:x.getImageData(0,0,W,H).data,W,H,nb,wb); fin(r[0],r[1]); }
-    if(wk){ wk.onmessage=function(e){ if(e.data.id===id) fin(e.data.px,e.data.soft); };
-      wk.onerror=function(e){ if(e&&e.preventDefault) e.preventDefault(); wk=null; local(); };
-      try{ wk.postMessage({id:id,img:img,W:W,H:H,nb:nb,wb:wb},[img.buffer]); }catch(e){ wk=null; local(); } }
-    else local();
-  }
-  var tex=gl.createTexture(), F32=!!gl.getExtension('OES_texture_float_linear');
-  function upload(worldW){
-    var k=worldW/TX.w, n=TX.px.length, data=new Float32Array(n*2);
-    for(var i=0;i<n;i++){ data[i*2]=TX.px[i]*k; data[i*2+1]=TX.soft[i]*k; }
-    gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,F32?gl.RG32F:gl.RG16F,TX.w,TX.h,0,gl.RG,gl.FLOAT,data);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    TX.worldW=worldW; TX.worldH=worldW*TX.h/TX.w; TX.ln=new Float32Array(12);
-    TX.lines.forEach(function(b,i){ if(i>2) return; TX.ln[i*4]=((b[0]+b[1])/2/TX.w-.5)*worldW; TX.ln[i*4+1]=(.5-(b[2]+b[3])/2/TX.h)*TX.worldH; TX.ln[i*4+2]=(b[1]-b[0])/2*k; TX.ln[i*4+3]=(b[3]-b[2])/2*k; });
-  }
-
-  /* frame it for any screen: words high, room for the buttons below */
-  var coarse=matchMedia('(pointer:coarse)').matches;
-  var scale=Q.has('scale')?parseFloat(Q.get('scale')):(coarse?.55:.75), fixed=Q.has('scale'), objS=.8, shift=.26, lastW=0, lastH=0, steps=coarse?90:130;
-  var lastScroll=-1e9; if(coarse) addEventListener('scroll',function(){ lastScroll=performance.now(); },{passive:true});
-  var needDraw=false, firstReady=null, drew=false;
-  function layout(){
-    var dpr=Math.min(devicePixelRatio||1,2), w=cv.clientWidth||innerWidth, h=cv.clientHeight||innerHeight;
-    var cw=Math.max(2,Math.round(w*dpr*scale)), ch=Math.max(2,Math.round(h*dpr*scale));
-    /* only touch the canvas size when it really changes: resizing wipes the picture */
-    if(cv.width!==cw||cv.height!==ch){ cv.width=cw; cv.height=ch; gl.viewport(0,0,cw,ch); needDraw=true; }
-    if(w!==lastW||h!==lastH){ lastW=w; lastH=h;
-      var want=(w/h<.78)?CFG.tall:CFG.wide;
-      if(want!==CFG.lines){ CFG.lines=want;
-        buildText(want,function(t){ TX.px=t.px; TX.soft=t.soft; TX.w=t.w; TX.h=t.h; TX.lines=t.lines; TX.nl=want.length; TX.ready=true; size();
-          if(firstReady){ var f=firstReady; firstReady=null; f(); } }); }
-      else if(TX.ready) size();
-    }
-  }
-  function size(){
-    var asp=lastW/lastH, tall=asp<.78; shift=tall?.36:.27;
-    var halfH=CFG.camZ*.36, halfW=halfH*asp;
-    var ww=Math.min(halfW*2*(tall?.9:.84),4.8), hh=ww*TX.h/TX.w, cap=halfH*2*(tall?.42:.46);
-    if(hh>cap) ww*=cap/hh;
-    upload(ww);
-    objS=Math.min(.82,halfW/1.6,halfH*(1-shift)*.88/1.3);
-    needDraw=true; if(RM&&!firstReady){ T=1; draw(); finish(); }
-  }
-
-  /* timing: wait for the film, then pour */
-  var T=0, started=false, t0=0, clock=0, mouse=[0,0], mt=[0,0], rip=[0,0,0], visible=true, raf=0, last=0, ft=[];
-  function ease(x){ x=Math.min(1,Math.max(0,x)); return x*x*x*(x*(6*x-15)+10); }
-  function start(){ started=true; t0=performance.now(); }
-  addEventListener('strand:reveal',start);
-  addEventListener('strand:intro',function(){ started=false; T=0; hero.classList.remove('done'); });
-  setTimeout(function(){ if(!started) start(); },7000);
-  addEventListener('pointermove',function(e){
-    if(!visible) return; var r=cv.getBoundingClientRect();
-    mt[0]=((e.clientX-r.left)/r.width)*2-1; mt[1]=-(((e.clientY-r.top)/r.height)*2-1);
-    var halfH=CFG.camZ*.36; rip[0]=mt[0]*halfH*r.width/r.height; rip[1]=(mt[1]-shift)*halfH; rip[2]=1; },{passive:true});
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible&&!raf&&!RM) raf=requestAnimationFrame(frame); },{threshold:0}).observe(hero);
-
-  function draw(){
-    gl.uniform2f(U.uRes,cv.width,cv.height); gl.uniform1f(U.uTime,clock); gl.uniform1f(U.uT,T); gl.uniform1f(U.uObj,objS);
-    gl.uniform1f(U.uCamZ,CFG.camZ); gl.uniform2f(U.uMouse,mouse[0],mouse[1]); gl.uniform3f(U.uRip,rip[0],rip[1],rip[2]);
-    gl.uniform2f(U.uTxt,TX.worldW,TX.worldH); gl.uniform1i(U.uSdf,0); gl.uniform1i(U.uSteps,steps); gl.uniform1f(U.uShift,shift);
-    gl.uniform4fv(U.uLn,TX.ln); gl.uniform1i(U.uNL,Math.min(3,TX.nl));
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex); gl.drawArrays(gl.TRIANGLES,0,3);
-  }
-  function frame(now){
-    raf=0; if(!visible) return; raf=requestAnimationFrame(frame); if(document.hidden) return;
-    var dt=Math.min(.05,(now-(last||now))/1000); last=now; clock+=dt;
-    if(!TX.ready){ if(started) t0=now; return; }        /* words still being prepared: hold the pour at the start */
-    if(started){ var el=(now-t0)/1000;
-      if(scrollY>40) t0-=dt*3000;                     /* leaving early? finish the pour fast */
-      T=ease((el-.25)/3.4); if(T>.8) hero.classList.add('done'); }
-    mouse[0]+=(mt[0]-mouse[0])*(1-Math.exp(-dt*4)); mouse[1]+=(mt[1]-mouse[1])*(1-Math.exp(-dt*4)); rip[2]*=Math.exp(-dt*1.6);
-    /* phones: once the pour is done, hold the frame while a finger is scrolling so the scroll stays smooth */
-    if(coarse&&T>=1&&now-lastScroll<180&&!needDraw) return;
-    /* while the intro film covers the hero, draw one warm-up frame and then leave the GPU to the film */
-    if(drew&&!needDraw&&root.classList.contains('intro-on')) return;
-    needDraw=false; draw(); drew=true;
-    ft.push(dt); if(ft.length>=40){ var a=ft.reduce(function(s,v){return s+v;},0)/ft.length; ft=[];
-      if(!fixed){ var ns=scale; if(a>.026&&scale>.4) ns=scale*.85; else if(a<.0135&&scale<1) ns=Math.min(1,scale*1.08); if(ns!==scale){ scale=ns; layout(); } } }
-  }
-  var fl=document.fonts&&document.fonts.load?document.fonts.load(CFG.font.replace('{S}',120),'Built to be found.'):Promise.resolve();
-  fl.catch(function(){}).then(function(){
-    firstReady=function(){
-      window.__gold=function(t,time,mx,my){ T=t; clock=time; mouse=[mx||0,my||0]; rip[2]=0; draw(); if(T>.8) finish(); gl.finish(); };
-      window.__goldStill=function(){ visible=false; cancelAnimationFrame(raf); raf=0; };
-      window.__goldReady=true;
-      if(RM){ T=1; draw(); finish(); }
-    };
-    CFG.lines=null; layout();
-    addEventListener('resize',function(){ layout(); if(RM&&TX.ready&&needDraw){ needDraw=false; draw(); } });
-    if(!RM) raf=requestAnimationFrame(frame);
-  });
-})();
-</script>
+<script src="hero.js" defer></script>
 <script>
 (function(){
   var d=document, root=d.documentElement; root.classList.add('js');
