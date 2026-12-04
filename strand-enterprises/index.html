@@ -128,7 +128,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   padding:110px var(--gutter) calc(40px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 70% at 50% 0%,rgba(212,176,114,.13),transparent 60%),#050506}
-.hero-low{width:100%;max-width:900px}
+.hero-low{width:100%;max-width:900px;order:1}
 .hero-h{font-family:var(--display);font-weight:640;font-size:clamp(58px,12vw,150px);line-height:.92;letter-spacing:-.035em;margin:22px 0 0;text-wrap:balance;font-variation-settings:"opsz" 144}
 .hero-h em{font-style:italic;font-weight:760;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
 .hero-h .w{display:inline-block}
@@ -147,7 +147,25 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 @keyframes wordIn{from{opacity:0;transform:translateY(.32em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0% 0}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.strings{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;-webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 55%,#000 100%);mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 55%,#000 100%);transition:opacity 1.6s var(--ease)}
+.hero.go .strings{opacity:1}
+.quick{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;z-index:2}
+.qb{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:radial-gradient(circle at 35% 30%,rgba(255,246,222,.14),rgba(20,18,16,.55) 60%);box-shadow:0 0 0 1px rgba(212,176,114,.45) inset,0 10px 30px -12px rgba(212,176,114,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .35s var(--out),box-shadow .35s var(--out),color .35s}
+.qb span{display:block}
+.hero.go .qb{animation:heroIn .8s var(--out) both,bob 6s ease-in-out infinite}
+.hero.go .qb:nth-child(1){animation-delay:1s,1.8s}.hero.go .qb:nth-child(2){animation-delay:1.1s,2.6s}.hero.go .qb:nth-child(3){animation-delay:1.2s,3.4s}
+.hero:not(.go) .qb{opacity:0}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(hover:hover){.qb:hover{color:#1A130A;background:var(--gold-grad);box-shadow:0 0 0 1px rgba(255,235,200,.6) inset,0 14px 40px -10px rgba(212,176,114,.7);transform:scale(1.06)}}
+.qb:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:1179px){
+  .quick{position:static;transform:none;flex-direction:row;justify-content:center;gap:12px;margin-top:22px;order:2}
+  .hero{gap:0}
+  .qb{width:auto;height:40px;padding:0 16px;border-radius:99px;font-size:11.5px;letter-spacing:.12em}
+}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hero-lede{max-width:40ch;margin:16px auto 0;font-size:clamp(17px,1.4vw,21px);line-height:1.42;color:var(--ink-2);text-wrap:balance}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
@@ -159,6 +177,9 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   .hero-lede{font-size:16px}
   .hero-actions{margin-top:20px;flex-direction:column;align-items:center;gap:10px}.hero-actions .btn{width:min(100%,290px);min-height:52px;padding:14px 22px;font-size:15.5px}
   .hero-proof{margin-top:20px}.hero-proof span{display:none}.hero-proof li{padding:0 11px}.hero-proof b{font-size:15px;white-space:nowrap}
+  .hero-tag{font-size:12.5px;letter-spacing:.16em;gap:8px}
+}
+@media(max-width:379px){
   .hero-tag .city{display:none}
 }
 @media(max-height:700px) and (min-width:560px){.hero-proof{display:none}}
@@ -670,6 +691,12 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 
   <!-- 1. HERO: the promise -->
   <section class="hero" id="hero">
+    <canvas class="strings" id="strings" aria-hidden="true"></canvas>
+    <nav class="quick" aria-label="Jump to">
+      <a class="qb" href="#start"><span>Preview</span></a>
+      <a class="qb" href="#pricing"><span>Pricing</span></a>
+      <a class="qb" href="#faq"><span>Questions</span></a>
+    </nav>
     <div class="hero-low">
       <p class="hero-tag"><i></i>Fully custom code<span class="city">&nbsp;&middot; Salt Lake City</span></p>
       <h1 class="hero-h"><span class="w">Built</span> <span class="w">to</span> <span class="w">be</span> <em class="w">found.</em></h1>
@@ -951,7 +978,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
       </div>
       <p class="legal pkg-legal">No payment until you&rsquo;ve seen your free preview and said yes.</p>
 
-      <div class="faq">
+      <div class="faq" id="faq">
         <details><summary>What does the free preview include?<i aria-hidden="true"></i></summary><p>A working homepage built for your business, sent as a link you can open on your phone. Usually within 48 hours.</p></details>
         <details><summary>What if I don&rsquo;t like it?<i aria-hidden="true"></i></summary><p>Then you don&rsquo;t pay. No invoice, no follow-up pressure.</p></details>
         <details><summary>How does payment work?<i aria-hidden="true"></i></summary><p>Only after you say yes to the preview: half to start, half the day the site goes live.</p></details>
@@ -1156,45 +1183,105 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 })();
 </script>
 <script>
-/* ===== glide: a small scroll near a section edge carries you to the next section; tall sections still scroll freely ===== */
+/* ===== hero backdrop: a few slow gold strands drifting behind the promise ===== */
 (function(){
+  var cv=document.getElementById('strings'), hero=document.getElementById('hero'); if(!cv||!cv.getContext) return;
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ctx=cv.getContext('2d'), W=0,H=0,dpr=1, vis=true, raf=0, last=0;
+  var N=7, strands=[];
+  function rnd(a,b,k){ var x=Math.sin(k*999.13)*43758.5453; x-=Math.floor(x); return a+(b-a)*x; }
+  for(var i=0;i<N;i++) strands.push({y:rnd(.12,.92,i+1),ang:rnd(-.35,.35,i+11),a1:rnd(.03,.09,i+21),f1:rnd(1.2,2.6,i+31),s1:rnd(.04,.11,i+41),
+    a2:rnd(.01,.04,i+51),f2:rnd(3,6,i+61),s2:rnd(.06,.16,i+71),ph:rnd(0,6.28,i+81),w:rnd(.6,1.5,i+91),al:rnd(.18,.42,i+101),pv:rnd(.05,.12,i+111),po:rnd(0,1,i+121)});
+  function size(){ var r=hero.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,1.5); W=r.width; H=r.height;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function path(s,t){ var pts=[], M=48, span=Math.max(W,H)*1.35, cx=W/2, cy=s.y*H, ca=Math.cos(s.ang), sa=Math.sin(s.ang);
+    for(var j=0;j<=M;j++){ var u=j/M, x=(u-.5)*span, k=u*6.283;
+      var off=(s.a1*Math.sin(k*s.f1+t*s.s1+s.ph)+s.a2*Math.sin(k*s.f2-t*s.s2))*H;
+      pts.push([cx+x*ca-off*sa, cy+x*sa+off*ca]); }
+    return pts; }
+  function stroke(pts){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(var j=1;j<pts.length;j++) ctx.lineTo(pts[j][0],pts[j][1]); ctx.stroke(); }
+  function draw(t){
+    ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
+    strands.forEach(function(s){
+      var pts=path(s,t), g=ctx.createLinearGradient(pts[0][0],pts[0][1],pts[pts.length-1][0],pts[pts.length-1][1]);
+      g.addColorStop(0,'rgba(212,176,114,0)'); g.addColorStop(.3,'rgba(212,176,114,'+s.al+')'); g.addColorStop(.7,'rgba(225,193,133,'+s.al+')'); g.addColorStop(1,'rgba(212,176,114,0)');
+      ctx.setLineDash([]); ctx.strokeStyle=g; ctx.lineWidth=s.w; ctx.shadowBlur=0; stroke(pts);
+      /* a highlight that slides along the strand */
+      var len=Math.max(W,H)*1.6, seg=len*.12, pos=((t*s.pv+s.po)%1)*(len+seg);
+      ctx.setLineDash([seg,len*4]); ctx.lineDashOffset=-pos+seg; ctx.strokeStyle='rgba(255,236,196,'+(s.al*1.6)+')';
+      ctx.lineWidth=s.w*1.8; ctx.shadowColor='rgba(240,205,140,.9)'; ctx.shadowBlur=10; stroke(pts);
+    });
+    ctx.shadowBlur=0; ctx.setLineDash([]);
+  }
+  function frame(now){ raf=0; if(!vis) return; if(now-last>33){ last=now; draw(now/1000); } raf=requestAnimationFrame(frame); }
+  function start(){ if(RM){ draw(12); return; } if(!raf) raf=requestAnimationFrame(frame); }
+  size(); addEventListener('resize',function(){ size(); if(RM) draw(12); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!document.hidden; if(vis) start(); }).observe(hero);
+  document.addEventListener('visibilitychange',function(){ vis=!document.hidden; if(vis) start(); });
+  start();
+})();
+</script>
+<script>
+/* ===== section paging =====
+   phones: the browser's own snap (smooth, native momentum); tall sections still scroll freely inside.
+   mouse/trackpad: one flick at a section's edge pages to the next section; inside tall sections the wheel scrolls normally. */
+(function(){
+  var root=document.documentElement;
+  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
   var secs=[].slice.call(document.querySelectorAll('main>section,.foot'));
   if(!secs.length) return;
-  var settled=scrollY, touching=false, auto=false, t=0, autoT=0;
-  function tops(){ return secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
+  var busy=false, quietT=0, target=0, startT=0;
+  function S(){ return secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
+  function maxY(){ return root.scrollHeight-innerHeight; }
   function go(y){
-    y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));
-    if(Math.abs(y-scrollY)<4){ settled=scrollY; return; }
-    auto=true; clearTimeout(autoT); scrollTo({top:y,behavior:RM?'auto':'smooth'});
-    autoT=setTimeout(function(){ auto=false; settled=scrollY; },RM?60:900);
+    target=Math.max(0,Math.min(Math.round(y),maxY())); busy=true; startT=performance.now();
+    root.style.scrollBehavior='auto';
+    if(RM){ scrollTo(0,target); return; }
+    var y0=scrollY, d=target-y0, dur=Math.min(900,Math.max(520,Math.abs(d)*.6));
+    (function step(now){ var p=Math.min(1,(now-startT)/dur), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      scrollTo(0,y0+d*e); if(p<1) requestAnimationFrame(step); else { target=-1; } })(startT);
   }
-  function decide(){
-    if(touching||auto) return;
-    var y=scrollY, vh=innerHeight, d=y-settled;
-    if(Math.abs(d)<24){ settled=y; return; }
-    var S=tops(), i=0;
-    for(var k=0;k<S.length;k++){ if(S[k].top<=y+2) i=k; }
-    if(d>0){
-      var n=S[i+1];
-      if(n&&n.top<y+vh*.92) return go(n.top);        /* next section has come into view: bring it up */
+  function settle(){ clearTimeout(quietT); quietT=setTimeout(function(){ if(target<0||RM){ busy=false; root.style.scrollBehavior=''; } else settle(); },200); }
+  if(coarse){
+    /* phones: after a swipe settles, if the next (or previous) section has come into view, glide to it */
+    var settled=scrollY, touching=false, t=0, anim=0;
+    var glide=function(y){ y=Math.max(0,Math.min(Math.round(y),maxY())); if(Math.abs(y-scrollY)<4){ settled=scrollY; return; }
+      root.style.scrollBehavior='auto'; if(RM){ scrollTo(0,y); settled=y; return; }
+      var y0=scrollY, d=y-y0, t0=performance.now(), dur=Math.min(700,Math.max(380,Math.abs(d)*.55)); busy=true;
+      (function step(now){ if(touching){ busy=false; settled=scrollY; return; }
+        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); scrollTo(0,y0+d*e);
+        if(p<1) anim=requestAnimationFrame(step); else { busy=false; settled=scrollY; root.style.scrollBehavior=''; } })(t0); };
+    var decide=function(){ if(touching||busy||root.classList.contains('intro-on')) return;
+      var y=scrollY, vh=innerHeight, d=y-settled; if(Math.abs(d)<20){ settled=y; return; }
+      var L=S(), i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
+      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return glide(n.top); }
+      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return glide(fits?c.top:Math.max(c.top,c.bot-vh)); } }
+      settled=y; };
+    addEventListener('touchstart',function(){ touching=true; cancelAnimationFrame(anim); },{passive:true});
+    addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
+    addEventListener('scroll',function(){ if(busy) return; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
+    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a){ busy=true; setTimeout(function(){ busy=false; settled=scrollY; },1300); } });
+    document.addEventListener('touchstart',function(e){ if(e.target.closest&&e.target.closest('.bento,.ba,.ba-handle')) settled=scrollY; },{passive:true});
+    return;
+  }
+  addEventListener('wheel',function(e){
+    if(e.ctrlKey||root.classList.contains('intro-on')) return;
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+    if(e.target.closest&&e.target.closest('.bento,.code-win,textarea,select,[data-free-scroll]')) return;
+    if(busy){ e.preventDefault(); settle(); return; }
+    var dy=e.deltaY; if(Math.abs(dy)<1) return;
+    var y=scrollY, vh=innerHeight, L=S(), i=0;
+    for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
+    var c=L[i];
+    if(dy>0){
+      var n=L[i+1]; if(!n) return;
+      if(c.bot<=y+vh+4){ e.preventDefault(); go(n.top); settle(); }      /* at the end of this section: page down */
     } else {
-      var c=S[i];
-      if(c.top<y-2&&c.bot>y+vh*.08){                  /* scrolled back up into a section */
-        if(c.bot-c.top<=vh*1.15||c.bot<y+vh*.92) return go(c.bot-c.top<=vh*1.15?c.top:Math.max(c.top,c.bot-vh));
-      }
+      if(y<=c.top+4){ var p=L[i-1]; if(!p) return; e.preventDefault();  /* at the start of this section: page up */
+        go(p.bot-p.top<=vh*1.05?p.top:p.bot-vh); settle(); }
     }
-    settled=y;
-  }
-  function onScroll(){ if(auto){ clearTimeout(autoT); autoT=setTimeout(function(){ auto=false; settled=scrollY; },160); return; }
-    clearTimeout(t); t=setTimeout(decide,150); }
-  addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('touchstart',function(){ touching=true; },{passive:true});
-  addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,150); },{passive:true});
-  /* in-page links and the logo already land on a section: don't fight them */
-  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a){ auto=true; clearTimeout(autoT); autoT=setTimeout(function(){ auto=false; settled=scrollY; },1200); } });
-  /* ignore sideways swipes inside carousels and the before/after slider */
-  document.addEventListener('pointerdown',function(e){ if(e.target.closest&&e.target.closest('.bento,.ba,#baHandle,.ba-handle')) settled=scrollY; },{passive:true});
+  },{passive:false});
 })();
 </script>
 </body>
