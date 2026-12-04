@@ -147,24 +147,27 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 @keyframes wordIn{from{opacity:0;transform:translateY(.32em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0% 0}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.strings{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;-webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 55%,#000 100%);mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 55%,#000 100%);transition:opacity 1.6s var(--ease)}
+.strings{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.4s var(--ease)}
+.strings::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 46% at 50% 50%,rgba(5,5,6,.62) 0%,rgba(5,5,6,.35) 60%,rgba(5,5,6,0) 100%)}
 .hero.go .strings{opacity:1}
-.quick{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;z-index:2}
-.qb{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  background:radial-gradient(circle at 35% 30%,rgba(255,246,222,.14),rgba(20,18,16,.55) 60%);box-shadow:0 0 0 1px rgba(212,176,114,.45) inset,0 10px 30px -12px rgba(212,176,114,.35);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .35s var(--out),box-shadow .35s var(--out),color .35s}
-.qb span{display:block}
-.hero.go .qb{animation:heroIn .8s var(--out) both,bob 6s ease-in-out infinite}
-.hero.go .qb:nth-child(1){animation-delay:1s,1.8s}.hero.go .qb:nth-child(2){animation-delay:1.1s,2.6s}.hero.go .qb:nth-child(3){animation-delay:1.2s,3.4s}
-.hero:not(.go) .qb{opacity:0}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@media(hover:hover){.qb:hover{color:#1A130A;background:var(--gold-grad);box-shadow:0 0 0 1px rgba(255,235,200,.6) inset,0 14px 40px -10px rgba(212,176,114,.7);transform:scale(1.06)}}
-.qb:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-@media(max-width:1179px){
-  .quick{position:static;transform:none;flex-direction:row;justify-content:center;gap:12px;margin-top:22px;order:2}
-  .hero{gap:0}
-  .qb{width:auto;height:40px;padding:0 16px;border-radius:99px;font-size:11.5px;letter-spacing:.12em}
-}
+/* each strand is its own layer and only moves by transform/opacity, so the GPU does all the work */
+.sg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;overflow:visible;will-change:transform,opacity}
+.strings path{fill:none;stroke-linecap:round;stroke:url(#sgrad)}
+.strings .line{stroke-width:1.4;opacity:.8;stroke-dasharray:1000;stroke-dashoffset:1000}
+.strings .thin{stroke-width:.9;opacity:.5}
+.strings .glow{stroke-width:7;opacity:.08}
+.hero.go .strings .line{animation:sDraw 2.2s var(--out) .4s forwards}
+.hero.go .strings .thin{animation-delay:.9s}
+.hero.go .sg1{animation:sFloatA 24s ease-in-out infinite alternate,sBreath 7s ease-in-out 3s infinite}
+.hero.go .sg2{animation:sFloatB 30s ease-in-out infinite alternate,sBreath 9s ease-in-out 5s infinite}
+.hero.go .sg3{animation:sFloatB 27s ease-in-out infinite alternate-reverse,sBreath 8s ease-in-out 4s infinite}
+.hero.go .sg4{animation:sFloatA 33s ease-in-out infinite alternate-reverse,sBreath 10s ease-in-out 6s infinite}
+.hero.go .sg5{animation:sFloatA 36s ease-in-out infinite alternate,sBreath 11s ease-in-out 2s infinite}
+@keyframes sDraw{to{stroke-dashoffset:0}}
+@keyframes sFloatA{from{transform:translate3d(0,-16px,0) rotate(-.7deg)}to{transform:translate3d(0,16px,0) rotate(.7deg)}}
+@keyframes sFloatB{from{transform:translate3d(-24px,10px,0)}to{transform:translate3d(24px,-10px,0)}}
+@keyframes sBreath{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.strings .line{stroke-dashoffset:0}}
 .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hero-lede{max-width:40ch;margin:16px auto 0;font-size:clamp(17px,1.4vw,21px);line-height:1.42;color:var(--ink-2);text-wrap:balance}
@@ -691,12 +694,13 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 
   <!-- 1. HERO: the promise -->
   <section class="hero" id="hero">
-    <canvas class="strings" id="strings" aria-hidden="true"></canvas>
-    <nav class="quick" aria-label="Jump to">
-      <a class="qb" href="#start"><span>Preview</span></a>
-      <a class="qb" href="#pricing"><span>Pricing</span></a>
-      <a class="qb" href="#faq"><span>Questions</span></a>
-    </nav>
+    <div class="strings" aria-hidden="true">
+      <svg class="sg sg1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D4B072" stop-opacity="0"/><stop offset=".25" stop-color="#E1C185"/><stop offset=".55" stop-color="#F3DDAE"/><stop offset=".8" stop-color="#B98E4F"/><stop offset="1" stop-color="#B98E4F" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/><path class="line" pathLength="1000" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/></svg>
+      <svg class="sg sg2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="glow" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/><path class="line" pathLength="1000" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/></svg>
+      <svg class="sg sg3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M-120 790C400 700 700 890 1000 760S1400 620 1580 700"/></svg>
+      <svg class="sg sg4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M-120 130C300 220 700 50 1050 170S1420 260 1580 170"/></svg>
+      <svg class="sg sg5" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M180 980C500 700 800 520 1200 330S1500 140 1620 70"/></svg>
+    </div>
     <div class="hero-low">
       <p class="hero-tag"><i></i>Fully custom code<span class="city">&nbsp;&middot; Salt Lake City</span></p>
       <h1 class="hero-h"><span class="w">Built</span> <span class="w">to</span> <span class="w">be</span> <em class="w">found.</em></h1>
@@ -1180,157 +1184,6 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   addEventListener('strand:reveal',go);
   if(!document.documentElement.classList.contains('intro-on')) go();
   setTimeout(function(){ if(!h.classList.contains('go')) go(); },6000);
-})();
-</script>
-<script>
-/* ===== hero backdrop: a living field of gold strands =====
-   three depth layers (soft far ribbons, mid strands, crisp near threads), twisting helix pairs, curls,
-   light pulses that shed sparks, comets that streak across, drifting dust, pointer parallax,
-   and strands you can pluck by moving across them. Draws itself in when the intro hands over. */
-(function(){
-  var cv=document.getElementById('strings'), hero=document.getElementById('hero'); if(!cv||!cv.getContext) return;
-  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var small=Math.min(innerWidth,innerHeight)<700;
-  var ctx=cv.getContext('2d'), W=0,H=0,dpr=1, vis=true, raf=0, last=0, T0=performance.now(), goAt=-1;
-  var seed=20261204; function rnd(a,b){ seed=(seed*1664525+1013904223)>>>0; return a+(b-a)*seed/4294967296; }
-  var PAL=[[212,176,114],[243,221,174],[201,139,78],[255,241,208],[185,142,79],[230,196,140]];
-  function col(c,a){ return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'; }
-
-  /* glow sprites, one per colour, drawn once */
-  var SPR=PAL.map(function(c){ var s=document.createElement('canvas'); s.width=s.height=64; var g=s.getContext('2d'),
-    r=g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,'rgba(255,250,236,1)'); r.addColorStop(.18,col(c,.9)); r.addColorStop(.5,col(c,.22)); r.addColorStop(1,col(c,0));
-    g.fillStyle=r; g.fillRect(0,0,64,64); return s; });
-
-  /* ---- the strands ---- */
-  var LAY=[ {n:small?3:5, w:[7,16], a:[.035,.07], sp:.55, depth:.25, pulses:0},
-            {n:small?5:8, w:[.9,1.8], a:[.16,.32], sp:1, depth:.6, pulses:1},
-            {n:small?4:6, w:[.5,1.1], a:[.32,.55], sp:1.35, depth:1, pulses:2} ];
-  var TYPES=['wave','wave','helix','curl','wave','helix'];
-  var strands=[];
-  LAY.forEach(function(L,li){ for(var i=0;i<L.n;i++){
-    var type=li===0?'wave':TYPES[Math.floor(rnd(0,TYPES.length))];
-    var s={li:li,type:type,y:rnd(.06,.96),ang:rnd(-.55,.55),a1:rnd(.03,.1),f1:rnd(.8,2.2),s1:rnd(.03,.09)*L.sp,a2:rnd(.008,.035),f2:rnd(2.5,6),s2:rnd(.05,.14)*L.sp,
-      ph:rnd(0,6.283),w:rnd(L.w[0],L.w[1]),al:rnd(L.a[0],L.a[1]),c:Math.floor(rnd(0,PAL.length)),depth:L.depth,
-      hw:rnd(.006,.016),hk:rnd(3,7),hs:rnd(.25,.6)*(rnd(0,1)<.5?-1:1),        /* helix: half-width, twists, twist speed */
-      cr:rnd(.015,.035),cl:rnd(5,11),cs:rnd(.3,.7),                            /* curl: radius, loops, spin */
-      drawIn:rnd(0,.5),pulses:[]};
-    for(var k=0;k<L.pulses;k++) s.pulses.push({v:rnd(.035,.11)*(rnd(0,1)<.25?-1:1),o:rnd(0,1),len:rnd(.05,.12),c:Math.floor(rnd(0,PAL.length))});
-    strands.push(s); } });
-
-  var motes=[]; for(var m=0;m<(small?26:54);m++) motes.push({x:rnd(0,1),y:rnd(0,1),r:rnd(.4,1.6),vy:rnd(.004,.016),vx:rnd(-.004,.004),tw:rnd(0,6.283),ts:rnd(.6,2),c:Math.floor(rnd(0,PAL.length)),d:rnd(.2,1)});
-  var sparks=[], comets=[], ripples=[], nextComet=1.5;
-  var ptr={x:.5,y:.5,tx:.5,ty:.5,lx:-1,ly:-1,lt:0};
-
-  function size(){ var r=hero.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,small?1.5:1.75); W=r.width; H=r.height;
-    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
-
-  var M=64;
-  /* centre line of a strand at time t, with parallax and plucks; off = sideways shift for helix pairs */
-  function path(s,t,off){
-    var pts=new Array(M+1), span=Math.max(W,H)*1.45, ca=Math.cos(s.ang), sa=Math.sin(s.ang);
-    var px=(ptr.x-.5)*44*s.depth, py=(ptr.y-.5)*30*s.depth - Math.min(scrollY,H)*.18*s.depth;
-    var cx=W/2+px, cy=s.y*H+py;
-    for(var j=0;j<=M;j++){
-      var u=j/M, x=(u-.5)*span, k=u*6.283;
-      var o=(s.a1*Math.sin(k*s.f1+t*s.s1+s.ph)+s.a2*Math.sin(k*s.f2-t*s.s2+s.ph*.7))*H;
-      var ax=0, env=Math.sin(Math.PI*u);
-      if(s.type==='curl'){ var th=k*s.cl+t*s.cs; ax=Math.cos(th)*s.cr*H*env; o+=Math.sin(th)*s.cr*H*env; }
-      if(off) o+=off*Math.sin(k*s.hk+t*s.hs)*s.hw*H*(.35+.65*env);
-      var X=cx+(x+ax)*ca-o*sa, Y=cy+(x+ax)*sa+o*ca;
-      for(var r=0;r<ripples.length;r++){ var R=ripples[r], age=t-R.t; if(age<0||age>2.4) continue;
-        var dx=X-R.x, dy=Y-R.y, d=Math.sqrt(dx*dx+dy*dy), reach=age*260;
-        if(d<reach+60){ var amp=R.s*Math.exp(-age*1.6)*Math.exp(-Math.pow((d-reach)/70,2)); X+=-sa*amp*Math.sin(d*.05-age*9); Y+=ca*amp*Math.sin(d*.05-age*9); } }
-      pts[j]=[X,Y];
-    }
-    return pts;
-  }
-  function line(pts,a,b){ ctx.beginPath(); ctx.moveTo(pts[a][0],pts[a][1]); for(var j=a+1;j<=b;j++) ctx.lineTo(pts[j][0],pts[j][1]); ctx.stroke(); }
-  function grad(pts,c,al){ var g=ctx.createLinearGradient(pts[0][0],pts[0][1],pts[M][0],pts[M][1]);
-    g.addColorStop(0,col(c,0)); g.addColorStop(.22,col(c,al)); g.addColorStop(.5,col(c,al*1.15)); g.addColorStop(.78,col(c,al)); g.addColorStop(1,col(c,0)); return g; }
-  function glow(x,y,size,c,a){ ctx.globalAlpha=a; ctx.drawImage(SPR[c],x-size/2,y-size/2,size,size); ctx.globalAlpha=1; }
-
-  function strandPass(s,t,rev,dt){
-    var c=PAL[s.c], upto=Math.max(1,Math.round(M*rev));
-    var sides=s.type==='helix'?[1,-1]:[0];
-    sides.forEach(function(side,si){
-      var pts=path(s,t,side);
-      ctx.strokeStyle=grad(pts,si?PAL[(s.c+2)%PAL.length]:c,s.al*(si?.8:1)); ctx.lineWidth=s.w; line(pts,0,upto);
-      if(s.li===0){ ctx.lineWidth=s.w*2.6; ctx.strokeStyle=grad(pts,c,s.al*.35); line(pts,0,upto); }
-      if(si) return;
-      /* light pulses that travel the strand and shed sparks */
-      s.pulses.forEach(function(p){
-        var pos=((t*p.v+p.o)%1+1)%1, head=Math.round(pos*M), tail=Math.round((pos-(p.v>0?p.len:-p.len))*M);
-        var a=Math.max(1,Math.min(head,tail)), b=Math.min(upto,Math.max(head,tail)); if(b<=a) return;
-        var fade=Math.sin(Math.PI*pos);
-        ctx.strokeStyle=col(PAL[p.c],.85*fade); ctx.lineWidth=s.w*2.2; line(pts,a,b);
-        var hp=pts[Math.min(head,upto)]; glow(hp[0],hp[1],26+s.w*10,p.c,.75*fade);
-        if(s.li===2&&dt>0&&rnd(0,1)<.5*fade&&sparks.length<140) sparks.push({x:hp[0],y:hp[1],vx:rnd(-18,18),vy:rnd(-26,6),l:0,L:rnd(.6,1.4),c:p.c,r:rnd(5,11)});
-      });
-    });
-  }
-
-  function cometPass(t,dt){
-    if(t>nextComet&&!RM){ nextComet=t+rnd(2.2,5.5);
-      var fromL=rnd(0,1)<.5, y0=rnd(.05,.95)*H, y1=rnd(.05,.95)*H;
-      comets.push({t:t,life:rnd(1.6,2.6),x0:fromL?-80:W+80,y0:y0,x1:fromL?W+80:-80,y1:y1,cx:W*rnd(.3,.7),cy:rnd(-.2,1.2)*H,c:Math.floor(rnd(0,PAL.length)),w:rnd(.8,1.8)}); }
-    comets=comets.filter(function(k){ return t-k.t<k.life; });
-    comets.forEach(function(k){
-      var p=(t-k.t)/k.life, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, n=26, trail=.22, pts=[];
-      for(var i=0;i<=n;i++){ var q=Math.max(0,e-trail+trail*i/n), m1=1-q;
-        pts.push([m1*m1*k.x0+2*m1*q*k.cx+q*q*k.x1, m1*m1*k.y0+2*m1*q*k.cy+q*q*k.y1]); }
-      for(var i2=1;i2<=n;i2++){ var a=i2/n; ctx.strokeStyle=col(PAL[k.c],.7*a*a*Math.sin(Math.PI*p)); ctx.lineWidth=k.w*(.3+a);
-        ctx.beginPath(); ctx.moveTo(pts[i2-1][0],pts[i2-1][1]); ctx.lineTo(pts[i2][0],pts[i2][1]); ctx.stroke(); }
-      glow(pts[n][0],pts[n][1],34,k.c,.9*Math.sin(Math.PI*p));
-      if(dt>0&&rnd(0,1)<.6&&sparks.length<140) sparks.push({x:pts[n][0],y:pts[n][1],vx:rnd(-10,10),vy:rnd(-10,10),l:0,L:rnd(.4,.9),c:k.c,r:rnd(4,8)});
-    });
-  }
-
-  function dust(t,dt){
-    motes.forEach(function(m){
-      m.y-=m.vy*dt; m.x+=m.vx*dt; if(m.y<-.02){ m.y=1.02; m.x=rnd(0,1); } if(m.x<-.02) m.x=1.02; if(m.x>1.02) m.x=-.02;
-      var tw=.35+.65*Math.pow(.5+.5*Math.sin(t*m.ts+m.tw),2);
-      glow(m.x*W+(ptr.x-.5)*30*m.d, m.y*H+(ptr.y-.5)*20*m.d, m.r*7, m.c, .55*tw);
-    });
-    sparks=sparks.filter(function(s){ s.l+=dt; return s.l<s.L; });
-    sparks.forEach(function(s){ s.x+=s.vx*dt; s.y+=s.vy*dt; s.vy+=8*dt; var a=1-s.l/s.L; glow(s.x,s.y,s.r*a+2,s.c,.85*a); });
-  }
-
-  var prevT=0;
-  function draw(now){
-    var t=(now-T0)/1000, dt=Math.min(.05,t-prevT); prevT=t;
-    ptr.x+=(ptr.tx-ptr.x)*.06; ptr.y+=(ptr.ty-ptr.y)*.06;
-    ripples=ripples.filter(function(r){ return t-r.t<2.4; });
-    var since=goAt<0?0:(now-goAt)/1000;
-    ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
-    strands.forEach(function(s){
-      var rev=RM?1:Math.min(1,Math.max(0,(since-s.drawIn)/1.8)); rev=1-Math.pow(1-rev,3); if(rev<=0) return;
-      strandPass(s,t,rev,dt); });
-    cometPass(t,dt); dust(t,dt);
-    ctx.globalCompositeOperation='source-over';
-  }
-
-  function frame(now){ raf=0; if(!vis) return; if(now-last>(small?33:16.6)){ last=now; draw(now); } raf=requestAnimationFrame(frame); }
-  function start(){ if(RM){ goAt=performance.now()-5000; draw(performance.now()+12000); return; } if(!raf) raf=requestAnimationFrame(frame); }
-
-  /* pointer: parallax + pluck the strands */
-  var lastMove=0, lastRip=0;
-  function pmove(x,y,force){ var r=hero.getBoundingClientRect(), lx=x-r.left, ly=y-r.top, now=performance.now(), t=(now-T0)/1000;
-    ptr.tx=lx/r.width; ptr.ty=ly/r.height;
-    var sp=ptr.lx<0?0:Math.hypot(lx-ptr.lx,ly-ptr.ly)/Math.max(8,now-lastMove);
-    ptr.lx=lx; ptr.ly=ly; lastMove=now;
-    if((force||sp>.5)&&now-lastRip>110){ if(ripples.length>=6) ripples.shift(); ripples.push({x:lx,y:ly,t:t,s:force?18:Math.min(20,5+sp*8)}); lastRip=now; } }
-  hero.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse') pmove(e.clientX,e.clientY,false); },{passive:true});
-  hero.addEventListener('pointerdown',function(e){ pmove(e.clientX,e.clientY,true); },{passive:true});
-  hero.addEventListener('pointerleave',function(){ ptr.tx=.5; ptr.ty=.5; });
-
-  /* draw the strands in when the intro hands over to the hero */
-  function markGo(){ if(hero.classList.contains('go')){ if(goAt<0) goAt=performance.now(); } else goAt=-1; }
-  if('MutationObserver' in window) new MutationObserver(markGo).observe(hero,{attributes:true,attributeFilter:['class']}); markGo();
-
-  size(); addEventListener('resize',function(){ size(); if(RM) start(); });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!document.hidden; if(vis) start(); }).observe(hero);
-  document.addEventListener('visibilitychange',function(){ vis=!document.hidden; if(vis) start(); });
-  start();
 })();
 </script>
 <script>
