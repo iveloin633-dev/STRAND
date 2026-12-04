@@ -480,6 +480,13 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 .promise-col h3{font-family:var(--display);font-size:clamp(24px,2.2vw,30px);font-weight:620;letter-spacing:-.015em;line-height:1.1}
 .promise-col h3 em{font-style:italic;font-weight:740;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .promise-col .ticks{margin-top:16px}
+.care{display:grid;grid-template-columns:1fr;gap:18px 40px;margin-top:18px;border-radius:28px;padding:clamp(26px,3vw,36px);background:rgba(212,176,114,.05);box-shadow:0 0 0 1px rgba(212,176,114,.3) inset}
+@media(min-width:900px){.care{grid-template-columns:5fr 7fr;align-items:center}}
+.care-name{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.care-price{margin-top:10px;font-family:var(--display);font-size:clamp(40px,3.6vw,52px);font-weight:640;letter-spacing:-.03em;line-height:1}
+.care-price span{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;color:var(--ink-3);margin-left:4px}
+.care-for{margin-top:10px;color:var(--ink-2)}
+.care .ticks{margin:0}
 .pkg-legal{margin-top:22px;text-align:center}
 .faq{margin-top:56px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -924,11 +931,23 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
           <h3>After it goes <em>live</em></h3>
           <ul class="ticks">
             <li>Bugs fixed free for 60 days</li>
-            <li>New changes quoted up front, priced by the size of the job</li>
+            <li>New changes quoted up front, or covered by the care plan</li>
             <li>You own the domain and every file. No lock-in.</li>
             <li>Still here after launch. Text or email anytime.</li>
           </ul>
         </div>
+      </div>
+      <div class="care">
+        <div class="care-head">
+          <p class="care-name">Optional care plan</p>
+          <p class="care-price nums">$49<span>/month</span></p>
+          <p class="care-for">I look after the site so you don&rsquo;t have to. Cancel any time.</p>
+        </div>
+        <ul class="ticks">
+          <li>Hosting and uptime monitoring</li>
+          <li>Up to an hour of edits every month: new photos, prices, menu or services</li>
+          <li>Holiday hours updated for you</li>
+        </ul>
       </div>
       <p class="legal pkg-legal">No payment until you&rsquo;ve seen your free preview and said yes.</p>
 
@@ -936,6 +955,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
         <details><summary>What does the free preview include?<i aria-hidden="true"></i></summary><p>A working homepage built for your business, sent as a link you can open on your phone. Usually within 48 hours.</p></details>
         <details><summary>What if I don&rsquo;t like it?<i aria-hidden="true"></i></summary><p>Then you don&rsquo;t pay. No invoice, no follow-up pressure.</p></details>
         <details><summary>How does payment work?<i aria-hidden="true"></i></summary><p>Only after you say yes to the preview: half to start, half the day the site goes live.</p></details>
+        <details><summary>Do I have to pay monthly?<i aria-hidden="true"></i></summary><p>No. Once it&rsquo;s paid for, the site is yours with no monthly bill. The care plan is optional: $49 a month for hosting monitoring, up to an hour of edits every month and holiday-hours updates. Cancel any time.</p></details>
         <details><summary>Who owns the site?<i aria-hidden="true"></i></summary><p>You do. The domain, the files, all of it.</p></details>
         <details><summary>What happens with the domain after year one?<i aria-hidden="true"></i></summary><p>I pay for the first year. After that it&rsquo;s about $20 a year, billed once a year. Or pay $200 one time and you won&rsquo;t get a domain bill again.</p></details>
         <details><summary>What counts as a bug?<i aria-hidden="true"></i></summary><p>Anything I built that breaks or stops working the way it did at launch. Those get fixed free for 60 days. New pages, new sections or new features are changes, and you get a price before any work starts.</p></details>
