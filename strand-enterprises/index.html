@@ -84,7 +84,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--out)}
 .btn:active{transform:scale(.97)}
 .btn--lg{min-height:56px;padding:16px 32px;font-size:16.5px}
-.btn--ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn--ghost{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset}
 .btn .arr{transition:transform .25s var(--out)}
 /* hover effects only where there's a real pointer, so nothing sticks after a tap on a phone */
 @media(hover:hover){
@@ -102,7 +102,7 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 /* ---------- nav: a floating pill you can't miss ---------- */
 .nav{position:fixed;top:14px;left:50%;z-index:50;transform:translateX(-50%);width:min(calc(100% - 24px),760px);
   display:flex;align-items:center;gap:6px;padding:6px 6px 6px 20px;border-radius:99px;background:var(--nav);
-  -webkit-backdrop-filter:saturate(170%) blur(22px);backdrop-filter:saturate(170%) blur(22px);box-shadow:0 0 0 1px var(--line-2) inset,0 20px 50px -20px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line-2) inset,0 20px 50px -20px rgba(0,0,0,.8);
   transition:opacity .6s var(--out),transform .6s var(--out)}
 .wordmark{font-size:14px;font-weight:700;letter-spacing:.34em;margin-right:auto;cursor:pointer;white-space:nowrap}
 .nav .wordmark{padding-block:13px;margin-block:-13px}
@@ -150,23 +150,24 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 .strings{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.4s var(--ease)}
 .strings::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 46% at 50% 50%,rgba(5,5,6,.62) 0%,rgba(5,5,6,.35) 60%,rgba(5,5,6,0) 100%)}
 .hero.go .strings{opacity:1}
-/* each strand is its own layer and only moves by transform/opacity, so the GPU does all the work */
-.sg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;overflow:visible;will-change:transform,opacity}
+/* each group of strands is its own GPU layer and only moves by transform; everything pauses when the hero is off screen */
+.strings{contain:strict}
+.sg{position:absolute;left:-3%;top:-3%;width:106%;height:106%;overflow:visible;will-change:transform}
 .strings path{fill:none;stroke-linecap:round;stroke:url(#sgrad)}
 .strings .line{stroke-width:1.4;opacity:.8;stroke-dasharray:1000;stroke-dashoffset:1000}
 .strings .thin{stroke-width:.9;opacity:.5}
 .strings .glow{stroke-width:7;opacity:.08}
 .hero.go .strings .line{animation:sDraw 2.2s var(--out) .4s forwards}
 .hero.go .strings .thin{animation-delay:.9s}
-.hero.go .sg1{animation:sFloatA 24s ease-in-out infinite alternate,sBreath 7s ease-in-out 3s infinite}
-.hero.go .sg2{animation:sFloatB 30s ease-in-out infinite alternate,sBreath 9s ease-in-out 5s infinite}
-.hero.go .sg3{animation:sFloatB 27s ease-in-out infinite alternate-reverse,sBreath 8s ease-in-out 4s infinite}
-.hero.go .sg4{animation:sFloatA 33s ease-in-out infinite alternate-reverse,sBreath 10s ease-in-out 6s infinite}
-.hero.go .sg5{animation:sFloatA 36s ease-in-out infinite alternate,sBreath 11s ease-in-out 2s infinite}
+.hero.go .sg1{animation:sFloatA 24s ease-in-out infinite alternate}
+.hero.go .sg2{animation:sFloatB 30s ease-in-out infinite alternate}
+.hero.go .sg3{animation:sFloatA 34s ease-in-out infinite alternate-reverse}
+.hero.off .sg{animation-play-state:paused}
+/* sections off screen stop their looping animations */
+main>section.off *,main>section.off *::before,main>section.off *::after{animation-play-state:paused!important}
 @keyframes sDraw{to{stroke-dashoffset:0}}
 @keyframes sFloatA{from{transform:translate3d(0,-16px,0) rotate(-.7deg)}to{transform:translate3d(0,16px,0) rotate(.7deg)}}
 @keyframes sFloatB{from{transform:translate3d(-24px,10px,0)}to{transform:translate3d(24px,-10px,0)}}
-@keyframes sBreath{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.strings .line{stroke-dashoffset:0}}
 .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
@@ -695,11 +696,9 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   <!-- 1. HERO: the promise -->
   <section class="hero" id="hero">
     <div class="strings" aria-hidden="true">
-      <svg class="sg sg1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D4B072" stop-opacity="0"/><stop offset=".25" stop-color="#E1C185"/><stop offset=".55" stop-color="#F3DDAE"/><stop offset=".8" stop-color="#B98E4F"/><stop offset="1" stop-color="#B98E4F" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/><path class="line" pathLength="1000" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/></svg>
-      <svg class="sg sg2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="glow" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/><path class="line" pathLength="1000" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/></svg>
-      <svg class="sg sg3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M-120 790C400 700 700 890 1000 760S1400 620 1580 700"/></svg>
-      <svg class="sg sg4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M-120 130C300 220 700 50 1050 170S1420 260 1580 170"/></svg>
-      <svg class="sg sg5" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M180 980C500 700 800 520 1200 330S1500 140 1620 70"/></svg>
+      <svg class="sg sg1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D4B072" stop-opacity="0"/><stop offset=".25" stop-color="#E1C185"/><stop offset=".55" stop-color="#F3DDAE"/><stop offset=".8" stop-color="#B98E4F"/><stop offset="1" stop-color="#B98E4F" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/><path class="line" pathLength="1000" d="M-120 640C300 520 520 820 860 640S1340 420 1580 520"/><path class="line thin" pathLength="1000" d="M-120 790C400 700 700 890 1000 760S1400 620 1580 700"/></svg>
+      <svg class="sg sg2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="glow" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/><path class="line" pathLength="1000" d="M-120 300C260 380 560 160 900 280S1300 520 1580 380"/><path class="line thin" pathLength="1000" d="M-120 130C300 220 700 50 1050 170S1420 260 1580 170"/></svg>
+      <svg class="sg sg3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path class="line thin" pathLength="1000" d="M180 980C500 700 800 520 1200 330S1500 140 1620 70"/></svg>
     </div>
     <div class="hero-low">
       <p class="hero-tag"><i></i>Fully custom code<span class="city">&nbsp;&middot; Salt Lake City</span></p>
@@ -1153,23 +1152,24 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
   var ticking=false;
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
   function update(){ ticking=false;
+    /* read everything first, then write: no layout is forced in the middle of a frame */
     var y=scrollY, H=root.scrollHeight-vh, cr=close.getBoundingClientRect(), hr=hero.getBoundingClientRect();
+    var navTops=navT.map(function(t){ return t?t.getBoundingClientRect().top:1e9; });
+    var r=why?why.getBoundingClientRect():null, sr=show?show.getBoundingClientRect():null;
+    var tr=tl?tl.getBoundingClientRect():null, stepTops=tl?steps.map(function(s){ return s.getBoundingClientRect().top; }):null;
+    /* writes */
     if(thread){ thread.style.opacity=(hr.bottom<vh*.3&&cr.top>vh*.4)?1:0; if(!RM) tfill.style.transform='scaleY('+(H>0?cl(y/H,0,1):0).toFixed(4)+')'; }
-    /* active section in the nav */
-    var act=-1; navT.forEach(function(t,i){ if(t&&t.getBoundingClientRect().top<vh*.45) act=i; });
+    var act=-1; navTops.forEach(function(t,i){ if(t<vh*.45) act=i; });
     if(cr.top<vh*.5) act=-1; navA.forEach(function(a,i){ a.classList.toggle('on',i===act); });
-    /* 50ms */
-    if(why){ var r=why.getBoundingClientRect(), span=r.height-vh, p=cl((-r.top+vh*.25)/(span*.9),0,1), n=words.length;
-      for(var i=0;i<n;i++) words[i].style.opacity=(.13+.87*cl(p*n*1.15-i,0,1)).toFixed(3);
+    if(r){ var span=r.height-vh, p=cl((-r.top+vh*.25)/(span*.9),0,1), n=words.length;
+      if(r.top<vh&&r.bottom>0){ for(var i=0;i<n;i++) words[i].style.opacity=(.13+.87*cl(p*n*1.15-i,0,1)).toFixed(3); }
       wsrc.classList.toggle('on',p>.9);
       if(wvOK&&wv.readyState>=1&&wv.duration&&r.top<vh&&r.bottom>0){ var vt=wv.duration*.999*ss(cl((-r.top+vh*.35)/(span+vh*.2),0,1)); if(!wv.seeking&&Math.abs(wv.currentTime-vt)>.035) wv.currentTime=vt; } }
-    /* the work */
-    if(show){ var sr=show.getBoundingClientRect(), sspan=sr.height-vh, sp=cl(-sr.top/sspan,0,.99999), fi=sp*N, idx=Math.floor(fi), lp=fi-idx;
+    if(sr&&sr.top<vh&&sr.bottom>0){ var sspan=sr.height-vh, sp=cl(-sr.top/sspan,0,.99999), fi=sp*N, idx=Math.floor(fi), lp=fi-idx;
       setActive(idx); dots.forEach(function(b,j){ b.style.setProperty('--p',j<idx?1:(j===idx?lp.toFixed(3):0)); });
       if(devs&&!RM){ var q=1-ss(cl(1-sr.top/vh,0,1)); devs.style.setProperty('--tilt',(24*q).toFixed(2)+'deg'); devs.style.setProperty('--ls',(1-.07*q).toFixed(4)); devs.style.setProperty('--rise',(70*q).toFixed(1)+'px'); } }
-    /* the timeline fills as you read it */
-    if(tl){ var tr=tl.getBoundingClientRect(), line=vh*.6; tlFill.style.transform='scaleY('+cl((line-tr.top)/tr.height,0,1).toFixed(4)+')';
-      steps.forEach(function(s){ s.classList.toggle('lit',s.getBoundingClientRect().top+14<line); }); }
+    if(tr&&tr.top<vh&&tr.bottom>0){ var line=vh*.6; tlFill.style.transform='scaleY('+cl((line-tr.top)/tr.height,0,1).toFixed(4)+')';
+      steps.forEach(function(s,i){ s.classList.toggle('lit',stepTops[i]+14<line); }); }
   }
   addEventListener('scroll',req,{passive:true});
   addEventListener('resize',function(){ vh=innerHeight; req(); });
@@ -1187,66 +1187,61 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 })();
 </script>
 <script>
+(function(){ var h=document.getElementById('hero'); if(!h||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('off',!e.isIntersecting); }); },{rootMargin:'120px 0px'});
+  [].forEach.call(document.querySelectorAll('main>section'),function(sec){ io.observe(sec); }); })();
+</script>
+<script>
 /* ===== section paging =====
-   phones: the browser's own snap (smooth, native momentum); tall sections still scroll freely inside.
-   mouse/trackpad: one flick at a section's edge pages to the next section; inside tall sections the wheel scrolls normally. */
+   mouse/trackpad: one flick at a section's edge pages to the next section; inside tall sections the wheel scrolls normally.
+   phones: after a swipe settles, if the next section has come into view, it glides up.
+   Section positions are cached (not measured on every event) and the glide uses the browser's own smooth scroll. */
 (function(){
   var root=document.documentElement;
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
   var secs=[].slice.call(document.querySelectorAll('main>section,.foot'));
   if(!secs.length) return;
-  var busy=false, quietT=0, target=0, startT=0;
-  function S(){ return secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
-  function maxY(){ return root.scrollHeight-innerHeight; }
-  function go(y){
-    target=Math.max(0,Math.min(Math.round(y),maxY())); busy=true; startT=performance.now();
-    root.style.scrollBehavior='auto';
-    if(RM){ scrollTo(0,target); return; }
-    var y0=scrollY, d=target-y0, dur=Math.min(900,Math.max(520,Math.abs(d)*.6));
-    (function step(now){ var p=Math.min(1,(now-startT)/dur), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-      scrollTo(0,y0+d*e); if(p<1) requestAnimationFrame(step); else { target=-1; } })(startT);
-  }
-  function settle(){ clearTimeout(quietT); quietT=setTimeout(function(){ if(target<0||RM){ busy=false; root.style.scrollBehavior=''; } else settle(); },200); }
+  var L=[], vh=innerHeight, maxY=0;
+  function measure(){ vh=innerHeight; maxY=root.scrollHeight-vh;
+    L=secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
+  measure(); addEventListener('load',measure); addEventListener('resize',measure);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  if('ResizeObserver' in window){ var rt=0; new ResizeObserver(function(){ clearTimeout(rt); rt=setTimeout(measure,120); }).observe(document.body); }
+  function idxAt(y){ var i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; } return i; }
+
+  var busy=false, endT=0, settled=scrollY;
+  function done(){ busy=false; settled=scrollY; }
+  function go(y){ y=Math.max(0,Math.min(Math.round(y),maxY)); if(Math.abs(y-scrollY)<3){ settled=scrollY; return; }
+    busy=true; scrollTo({top:y,behavior:RM?'auto':'smooth'});
+    clearTimeout(endT); endT=setTimeout(done,RM?50:950); }
+  if('onscrollend' in window) addEventListener('scrollend',function(){ if(busy){ clearTimeout(endT); endT=setTimeout(done,60); } });
+
   if(coarse){
-    /* phones: after a swipe settles, if the next (or previous) section has come into view, glide to it */
-    var settled=scrollY, touching=false, t=0, anim=0;
-    var glide=function(y){ y=Math.max(0,Math.min(Math.round(y),maxY())); if(Math.abs(y-scrollY)<4){ settled=scrollY; return; }
-      root.style.scrollBehavior='auto'; if(RM){ scrollTo(0,y); settled=y; return; }
-      var y0=scrollY, d=y-y0, t0=performance.now(), dur=Math.min(700,Math.max(380,Math.abs(d)*.55)); busy=true;
-      (function step(now){ if(touching){ busy=false; settled=scrollY; return; }
-        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); scrollTo(0,y0+d*e);
-        if(p<1) anim=requestAnimationFrame(step); else { busy=false; settled=scrollY; root.style.scrollBehavior=''; } })(t0); };
+    var touching=false, t=0;
     var decide=function(){ if(touching||busy||root.classList.contains('intro-on')) return;
-      var y=scrollY, vh=innerHeight, d=y-settled; if(Math.abs(d)<20){ settled=y; return; }
-      var L=S(), i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
-      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return glide(n.top); }
-      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return glide(fits?c.top:Math.max(c.top,c.bot-vh)); } }
+      var y=scrollY, d=y-settled; if(Math.abs(d)<20){ settled=y; return; }
+      var i=idxAt(y);
+      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return go(n.top); }
+      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return go(fits?c.top:Math.max(c.top,c.bot-vh)); } }
       settled=y; };
-    addEventListener('touchstart',function(){ touching=true; cancelAnimationFrame(anim); },{passive:true});
+    addEventListener('touchstart',function(){ touching=true; },{passive:true});
     addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
     addEventListener('scroll',function(){ if(busy) return; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
-    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a){ busy=true; setTimeout(function(){ busy=false; settled=scrollY; },1300); } });
+    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a){ busy=true; clearTimeout(endT); endT=setTimeout(done,1300); } });
     document.addEventListener('touchstart',function(e){ if(e.target.closest&&e.target.closest('.bento,.ba,.ba-handle')) settled=scrollY; },{passive:true});
     return;
   }
+
   addEventListener('wheel',function(e){
-    if(e.ctrlKey||root.classList.contains('intro-on')) return;
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-    if(e.target.closest&&e.target.closest('.bento,.code-win,textarea,select,[data-free-scroll]')) return;
-    if(busy){ e.preventDefault(); settle(); return; }
-    var dy=e.deltaY; if(Math.abs(dy)<1) return;
-    var y=scrollY, vh=innerHeight, L=S(), i=0;
-    for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
-    var c=L[i];
-    if(dy>0){
-      var n=L[i+1]; if(!n) return;
-      if(c.bot<=y+vh+4){ e.preventDefault(); go(n.top); settle(); }      /* at the end of this section: page down */
-    } else {
-      if(y<=c.top+4){ var p=L[i-1]; if(!p) return; e.preventDefault();  /* at the start of this section: page up */
-        go(p.bot-p.top<=vh*1.05?p.top:p.bot-vh); settle(); }
-    }
+    if(busy){ e.preventDefault(); return; }
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)<1||root.classList.contains('intro-on')) return;
+    var y=scrollY, i=idxAt(y), c=L[i];
+    if(e.deltaY>0){ var n=L[i+1]; if(n&&c.bot<=y+vh+4){ e.preventDefault(); go(n.top); } }
+    else if(y<=c.top+4){ var p=L[i-1]; if(p){ e.preventDefault(); go(p.bot-p.top<=vh*1.05?p.top:p.bot-vh); } }
   },{passive:false});
+  /* while gliding, swallow the trackpad's leftover momentum so it can't fight the glide */
+  addEventListener('wheel',function(){ if(busy){ clearTimeout(endT); endT=setTimeout(done,220); } },{passive:true});
 })();
 </script>
 </body>
