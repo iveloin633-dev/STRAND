@@ -154,21 +154,17 @@ a,button,summary,[role=slider]{-webkit-tap-highlight-color:transparent}
 .strings{contain:strict}
 .sg{position:absolute;left:-3%;top:-3%;width:106%;height:106%;overflow:visible;will-change:transform}
 .strings path{fill:none;stroke-linecap:round;stroke:url(#sgrad)}
-.strings .line{stroke-width:1.4;opacity:.8;stroke-dasharray:1000;stroke-dashoffset:1000}
+.strings .line{stroke-width:1.4;opacity:.8}
 .strings .thin{stroke-width:.9;opacity:.5}
 .strings .glow{stroke-width:7;opacity:.08}
-.hero.go .strings .line{animation:sDraw 2.2s var(--out) .4s forwards}
-.hero.go .strings .thin{animation-delay:.9s}
-.hero.go .sg1{animation:sFloatA 24s ease-in-out infinite alternate}
-.hero.go .sg2{animation:sFloatB 30s ease-in-out infinite alternate}
-.hero.go .sg3{animation:sFloatA 34s ease-in-out infinite alternate-reverse}
+.hero.go .sg1{animation:sDriftA 48s ease-in-out infinite alternate}
+.hero.go .sg2{animation:sDriftB 60s ease-in-out infinite alternate}
+.hero.go .sg3{animation:sDriftA 70s ease-in-out infinite alternate-reverse}
 .hero.off .sg{animation-play-state:paused}
 /* sections off screen stop their looping animations */
 main>section.off *,main>section.off *::before,main>section.off *::after{animation-play-state:paused!important}
-@keyframes sDraw{to{stroke-dashoffset:0}}
-@keyframes sFloatA{from{transform:translate3d(0,-16px,0) rotate(-.7deg)}to{transform:translate3d(0,16px,0) rotate(.7deg)}}
-@keyframes sFloatB{from{transform:translate3d(-24px,10px,0)}to{transform:translate3d(24px,-10px,0)}}
-@media (prefers-reduced-motion:reduce){.strings .line{stroke-dashoffset:0}}
+@keyframes sDriftA{from{transform:translate3d(-18px,-10px,0)}to{transform:translate3d(18px,10px,0)}}
+@keyframes sDriftB{from{transform:translate3d(20px,8px,0)}to{transform:translate3d(-20px,-8px,0)}}
 .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hero-lede{max-width:40ch;margin:16px auto 0;font-size:clamp(17px,1.4vw,21px);line-height:1.42;color:var(--ink-2);text-wrap:balance}
@@ -1193,55 +1189,54 @@ main>section.off *,main>section.off *::before,main>section.off *::after{animatio
 </script>
 <script>
 /* ===== section paging =====
-   mouse/trackpad: one flick at a section's edge pages to the next section; inside tall sections the wheel scrolls normally.
-   phones: after a swipe settles, if the next section has come into view, it glides up.
-   Section positions are cached (not measured on every event) and the glide uses the browser's own smooth scroll. */
+   phones: after your swipe finishes, the next section glides into place once it has come into view.
+   mouse/trackpad: a fresh flick at the very end (or start) of a section pages to the next (or previous) one.
+   Only the first event of a gesture can page, and the trackpad's leftover momentum is ignored until it stops,
+   so one flick = one section, never two. Inside tall sections the wheel scrolls normally. */
 (function(){
   var root=document.documentElement;
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
-  var secs=[].slice.call(document.querySelectorAll('main>section,.foot'));
-  if(!secs.length) return;
+  var secs=[].slice.call(document.querySelectorAll('main>section,.foot')); if(!secs.length) return;
   var L=[], vh=innerHeight, maxY=0;
   function measure(){ vh=innerHeight; maxY=root.scrollHeight-vh;
     L=secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
   measure(); addEventListener('load',measure); addEventListener('resize',measure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
-  if('ResizeObserver' in window){ var rt=0; new ResizeObserver(function(){ clearTimeout(rt); rt=setTimeout(measure,120); }).observe(document.body); }
-  function idxAt(y){ var i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; } return i; }
-
-  var busy=false, endT=0, settled=scrollY;
-  function done(){ busy=false; settled=scrollY; }
-  function go(y){ y=Math.max(0,Math.min(Math.round(y),maxY)); if(Math.abs(y-scrollY)<3){ settled=scrollY; return; }
-    busy=true; scrollTo({top:y,behavior:RM?'auto':'smooth'});
-    clearTimeout(endT); endT=setTimeout(done,RM?50:950); }
-  if('onscrollend' in window) addEventListener('scrollend',function(){ if(busy){ clearTimeout(endT); endT=setTimeout(done,60); } });
-
+  if('ResizeObserver' in window){ var rt=0; new ResizeObserver(function(){ clearTimeout(rt); rt=setTimeout(measure,150); }).observe(document.body); }
   if(coarse){
-    var touching=false, t=0;
-    var decide=function(){ if(touching||busy||root.classList.contains('intro-on')) return;
-      var y=scrollY, d=y-settled; if(Math.abs(d)<20){ settled=y; return; }
-      var i=idxAt(y);
-      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return go(n.top); }
-      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return go(fits?c.top:Math.max(c.top,c.bot-vh)); } }
-      settled=y; };
-    addEventListener('touchstart',function(){ touching=true; },{passive:true});
-    addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
-    addEventListener('scroll',function(){ if(busy) return; clearTimeout(t); t=setTimeout(decide,160); },{passive:true});
-    document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a){ busy=true; clearTimeout(endT); endT=setTimeout(done,1300); } });
-    document.addEventListener('touchstart',function(e){ if(e.target.closest&&e.target.closest('.bento,.ba,.ba-handle')) settled=scrollY; },{passive:true});
+    /* phones: let your swipe and its momentum finish untouched; if the next (or previous) section has
+       then come into view, glide it into place. Touching the screen again cancels the glide. */
+    var settled=scrollY, touching=false, gliding=false, t=0, gt=0;
+    function glide(y){ y=Math.max(0,Math.min(Math.round(y),maxY)); if(Math.abs(y-scrollY)<4){ settled=scrollY; return; }
+      gliding=true; scrollTo({top:y,behavior:RM?'auto':'smooth'}); clearTimeout(gt); gt=setTimeout(function(){ gliding=false; settled=scrollY; },800); }
+    function decide(){ if(touching||gliding||root.classList.contains('intro-on')) return;
+      var y=scrollY, d=y-settled; if(Math.abs(d)<24){ settled=y; return; }
+      var i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
+      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return glide(n.top); }
+      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return glide(fits?c.top:Math.max(c.top,c.bot-vh)); } }
+      settled=y; }
+    addEventListener('touchstart',function(e){ touching=true; if(gliding){ gliding=false; clearTimeout(gt); }
+      if(e.target.closest&&e.target.closest('.bento,.ba')) settled=scrollY; },{passive:true});
+    addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,180); },{passive:true});
+    addEventListener('scroll',function(){ if(gliding) return; clearTimeout(t); t=setTimeout(decide,180); },{passive:true});
+    document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a[href^="#"]')){ gliding=true; clearTimeout(gt); gt=setTimeout(function(){ gliding=false; settled=scrollY; },1300); } });
     return;
   }
-
+  var lastWheel=0, locked=false, quiet=0;
+  function unlockLater(){ clearTimeout(quiet); quiet=setTimeout(function(){ locked=false; },320); }
   addEventListener('wheel',function(e){
-    if(busy){ e.preventDefault(); return; }
-    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)<1||root.classList.contains('intro-on')) return;
-    var y=scrollY, i=idxAt(y), c=L[i];
-    if(e.deltaY>0){ var n=L[i+1]; if(n&&c.bot<=y+vh+4){ e.preventDefault(); go(n.top); } }
-    else if(y<=c.top+4){ var p=L[i-1]; if(p){ e.preventDefault(); go(p.bot-p.top<=vh*1.05?p.top:p.bot-vh); } }
+    var now=performance.now(), fresh=now-lastWheel>260; lastWheel=now;
+    if(locked){ e.preventDefault(); unlockLater(); return; }           /* swallow momentum after a page turn */
+    if(!fresh||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||root.classList.contains('intro-on')) return;
+    var y=scrollY, i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
+    var c=L[i], to=null;
+    if(e.deltaY>0&&L[i+1]&&c.bot<=y+vh+6) to=L[i+1].top;
+    else if(e.deltaY<0&&L[i-1]&&y<=c.top+6){ var p=L[i-1]; to=p.bot-p.top<=vh*1.05?p.top:p.bot-vh; }
+    if(to===null) return;
+    e.preventDefault(); locked=true; unlockLater();
+    scrollTo({top:Math.max(0,Math.min(to,maxY)),behavior:RM?'auto':'smooth'});
   },{passive:false});
-  /* while gliding, swallow the trackpad's leftover momentum so it can't fight the glide */
-  addEventListener('wheel',function(){ if(busy){ clearTimeout(endT); endT=setTimeout(done,220); } },{passive:true});
 })();
 </script>
 </body>
