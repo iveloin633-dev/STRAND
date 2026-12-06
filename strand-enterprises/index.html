@@ -1188,36 +1188,28 @@ main>section.off *,main>section.off *::before,main>section.off *::after{animatio
   [].forEach.call(document.querySelectorAll('main>section'),function(sec){ io.observe(sec); }); })();
 </script>
 <script>
-/* ===== section paging =====
-   phones: after your swipe finishes, the next section glides into place once it has come into view.
-   mouse/trackpad: a fresh flick at the very end (or start) of a section pages to the next (or previous) one.
-   Only the first event of a gesture can page, and the trackpad's leftover momentum is ignored until it stops,
-   so one flick = one section, never two. Inside tall sections the wheel scrolls normally. */
+/* ===== homepage glide =====
+   Only between the opening screen and the section after it: a flick down from the hero glides to the next section,
+   and a flick up from the top of that section glides back to the hero. Everywhere else the page scrolls normally. */
 (function(){
-  var root=document.documentElement;
+  var root=document.documentElement, hero=document.getElementById('hero');
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
-  var secs=[].slice.call(document.querySelectorAll('main>section,.foot')); if(!secs.length) return;
-  var L=[], vh=innerHeight, maxY=0;
-  function measure(){ vh=innerHeight; maxY=root.scrollHeight-vh;
-    L=secs.map(function(s){ var r=s.getBoundingClientRect(); return {top:Math.round(r.top+scrollY),bot:Math.round(r.bottom+scrollY)}; }); }
+  var next=hero&&hero.nextElementSibling; if(!hero||!next) return;
+  var top2=0, maxY=0;
+  function measure(){ top2=Math.round(next.getBoundingClientRect().top+scrollY); maxY=root.scrollHeight-innerHeight; }
   measure(); addEventListener('load',measure); addEventListener('resize',measure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
-  if('ResizeObserver' in window){ var rt=0; new ResizeObserver(function(){ clearTimeout(rt); rt=setTimeout(measure,150); }).observe(document.body); }
+  function to(y){ scrollTo({top:Math.max(0,Math.min(y,maxY)),behavior:RM?'auto':'smooth'}); }
   if(coarse){
-    /* phones: let your swipe and its momentum finish untouched; if the next (or previous) section has
-       then come into view, glide it into place. Touching the screen again cancels the glide. */
     var settled=scrollY, touching=false, gliding=false, t=0, gt=0;
-    function glide(y){ y=Math.max(0,Math.min(Math.round(y),maxY)); if(Math.abs(y-scrollY)<4){ settled=scrollY; return; }
-      gliding=true; scrollTo({top:y,behavior:RM?'auto':'smooth'}); clearTimeout(gt); gt=setTimeout(function(){ gliding=false; settled=scrollY; },800); }
+    function glide(y){ if(Math.abs(y-scrollY)<4){ settled=scrollY; return; } gliding=true; to(y);
+      clearTimeout(gt); gt=setTimeout(function(){ gliding=false; settled=scrollY; },800); }
     function decide(){ if(touching||gliding||root.classList.contains('intro-on')) return;
-      var y=scrollY, d=y-settled; if(Math.abs(d)<24){ settled=y; return; }
-      var i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
-      if(d>0){ var n=L[i+1]; if(n&&n.top<y+vh*.9) return glide(n.top); }
-      else { var c=L[i]; if(c.top<y-2){ var fits=c.bot-c.top<=vh*1.1; if(fits||c.bot<y+vh*.9) return glide(fits?c.top:Math.max(c.top,c.bot-vh)); } }
+      var y=scrollY, d=y-settled;
+      if(Math.abs(d)>=20&&y>0&&y<top2-2) return glide(d>0?top2:0);   /* stopped part-way between the hero and section two */
       settled=y; }
-    addEventListener('touchstart',function(e){ touching=true; if(gliding){ gliding=false; clearTimeout(gt); }
-      if(e.target.closest&&e.target.closest('.bento,.ba')) settled=scrollY; },{passive:true});
+    addEventListener('touchstart',function(){ touching=true; if(gliding){ gliding=false; clearTimeout(gt); } },{passive:true});
     addEventListener('touchend',function(){ touching=false; clearTimeout(t); t=setTimeout(decide,180); },{passive:true});
     addEventListener('scroll',function(){ if(gliding) return; clearTimeout(t); t=setTimeout(decide,180); },{passive:true});
     document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a[href^="#"]')){ gliding=true; clearTimeout(gt); gt=setTimeout(function(){ gliding=false; settled=scrollY; },1300); } });
@@ -1227,15 +1219,13 @@ main>section.off *,main>section.off *::before,main>section.off *::after{animatio
   function unlockLater(){ clearTimeout(quiet); quiet=setTimeout(function(){ locked=false; },320); }
   addEventListener('wheel',function(e){
     var now=performance.now(), fresh=now-lastWheel>260; lastWheel=now;
-    if(locked){ e.preventDefault(); unlockLater(); return; }           /* swallow momentum after a page turn */
+    if(locked){ e.preventDefault(); unlockLater(); return; }
     if(!fresh||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||root.classList.contains('intro-on')) return;
-    var y=scrollY, i=0; for(var k=0;k<L.length;k++){ if(L[k].top<=y+2) i=k; }
-    var c=L[i], to=null;
-    if(e.deltaY>0&&L[i+1]&&c.bot<=y+vh+6) to=L[i+1].top;
-    else if(e.deltaY<0&&L[i-1]&&y<=c.top+6){ var p=L[i-1]; to=p.bot-p.top<=vh*1.05?p.top:p.bot-vh; }
-    if(to===null) return;
-    e.preventDefault(); locked=true; unlockLater();
-    scrollTo({top:Math.max(0,Math.min(to,maxY)),behavior:RM?'auto':'smooth'});
+    var y=scrollY, dest=null;
+    if(e.deltaY>0&&y<top2-2) dest=top2;              /* on the hero: glide down to section two */
+    else if(e.deltaY<0&&y>0&&y<=top2+6) dest=0;      /* at the top of section two (or part-way): glide back up */
+    if(dest===null) return;
+    e.preventDefault(); locked=true; unlockLater(); to(dest);
   },{passive:false});
 })();
 </script>
